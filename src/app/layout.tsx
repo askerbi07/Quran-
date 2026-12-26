@@ -21,14 +21,25 @@ export const metadata: Metadata = {
   icons: { icon: `${BASE}/icon.svg` },
 };
 
-export const viewport: Viewport = { themeColor: "#0d5f4f" };
+export const viewport: Viewport = { themeColor: "#060E1C" };
 
-// тема применяется до первой отрисовки, чтобы не было вспышки
-const themeScript = `try{var s=JSON.parse(localStorage.getItem('quran-settings')||'{}').state||{};var t=s.theme||'system';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
+// Тема применяется до первой отрисовки, чтобы не было вспышки.
+// По умолчанию — тёмная; светлая только при явном сохранённом выборе (или «как в системе» + светлая ОС).
+const themeScript = `(function(){try{
+var t=(JSON.parse(localStorage.getItem('quran-settings')||'{}').state||{}).theme;
+if(t!=='light'&&t!=='dark'&&t!=='system')t='dark';
+var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+var r=document.documentElement;
+r.classList.toggle('dark',d);
+r.setAttribute('data-theme',d?'dark':'light');
+r.style.colorScheme=d?'dark':'light';
+var m=document.querySelector('meta[name="theme-color"]');
+if(m)m.setAttribute('content',d?'#060E1C':'#F5EEDF');
+}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${manrope.variable} ${amiri.variable} ${scheherazade.variable} ${kfgqpc.variable}`} suppressHydrationWarning>
+    <html lang="ru" className={`dark ${manrope.variable} ${amiri.variable} ${scheherazade.variable} ${kfgqpc.variable}`} data-theme="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -41,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main" className="mx-auto w-full max-w-3xl px-4 pt-5 pb-48">
             {children}
           </main>
-          <footer className="muted mx-auto max-w-3xl px-4 pb-44 text-center text-xs leading-relaxed md:pb-32">
+          <footer className="site-footer muted mx-auto max-w-3xl px-6 pt-6 pb-44 text-center text-xs leading-relaxed md:pb-32">
             <p className="ornament mb-3">۞</p>
             <p>
               Страницы и разметка таджвида:{" "}

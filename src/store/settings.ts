@@ -32,7 +32,7 @@ export interface SettingsState {
 export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
-      theme: "system",
+      theme: "dark",
       layers: { tajweed: true, translit: true, translation: true, tafsir: true, audio: true },
       translit: "lat",
       palette: "spec",

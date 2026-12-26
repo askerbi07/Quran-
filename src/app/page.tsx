@@ -8,23 +8,26 @@ export default async function Home() {
   const surahs = await getSurahs();
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl bg-emerald px-6 py-10 text-center text-white shadow-[0_18px_50px_rgb(13_95_79/0.28)] ring-1 ring-gold">
+      <section className="hero-panel px-6 py-10 text-center">
         <div aria-hidden className="hero-ornament" />
-        <div aria-hidden className="hero-corners" />
+        <div aria-hidden className="hero-corner hero-corner-tl" />
+        <div aria-hidden className="hero-corner hero-corner-tr" />
+        <div aria-hidden className="hero-corner hero-corner-bl" />
+        <div aria-hidden className="hero-corner hero-corner-br" />
         <div className="relative space-y-3">
-          <p lang="ar" dir="rtl" className="arabic-ui text-3xl text-gold">
+          <p lang="ar" dir="rtl" className="arabic-ui gold-text text-3xl sm:text-4xl">
             بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ
           </p>
-          <h1 className="text-2xl font-extrabold sm:text-3xl">Коран с цветным таджвидом</h1>
-          <p className="mx-auto max-w-md text-sm text-white/85">Мусхаф в цветах Dar Al-Ma’arifah, перевод Эльмира Кулиева, толкование ас-Саади и чтение с подсветкой.</p>
+          <h1 className="gold-text text-2xl font-extrabold sm:text-3xl">Коран с цветным таджвидом</h1>
+          <p className="muted mx-auto max-w-md text-sm">Мусхаф в цветах Dar Al-Ma’arifah, перевод Эльмира Кулиева, толкование ас-Саади и чтение с подсветкой.</p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
-            <Link href="/page/1" className="btn !bg-gold !text-[#2b1c0a]">
+            <Link href="/page/1" className="btn btn-gold">
               Открыть мусхаф
             </Link>
-            <Link href="/1:1" className="btn-outline !text-white">
+            <Link href="/1:1" className="btn-outline">
               Аят за аятом
             </Link>
-            <Link href="/settings#legend" className="btn-outline !text-white">
+            <Link href="/settings#legend" className="btn-outline">
               Правила таджвида
             </Link>
           </div>

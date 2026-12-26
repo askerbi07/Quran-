@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSettings } from "@/store/settings";
+import { BASE } from "@/lib/base";
 import { Icon } from "./Icon";
 
 const LINKS = [
@@ -21,11 +22,9 @@ export function Header() {
   return (
     <header className="glass sticky top-0 z-30 !border-x-0 !border-t-0">
       <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-2">
-        <Link href="/" className="flex items-center gap-2 font-extrabold text-emerald-text">
-          <span className="logo-badge" aria-hidden>
-            ۞
-          </span>
-          <span>Коран</span>
+        <Link href="/" className="flex items-center gap-[10px] font-extrabold">
+          <img src={`${BASE}/patterns/logo-emblem.svg`} alt="Коран" className="logo-emblem" />
+          <span className="logo-text">Коран</span>
         </Link>
         <nav className="ml-auto hidden md:flex" aria-label="Основная навигация">
           {LINKS.map((l) => (

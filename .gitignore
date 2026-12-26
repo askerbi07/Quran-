@@ -7,6 +7,7 @@ node_modules/
 out/
 dist/
 next-env.d.ts
+tsconfig.tsbuildinfo
 
 # env & secrets
 .env
@@ -17,6 +18,7 @@ next-env.d.ts
 
 # backups & temp
 backups/
+backup_*/
 *.bak
 *.old
 .git_broken/
@@ -28,6 +30,7 @@ backups/
 
 # binary data (external CDN / database)
 *.qvp
+*.qvl
 *.db
 *.db-*
 *.mp3

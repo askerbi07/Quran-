@@ -20,7 +20,15 @@ function SettingsSync() {
     if (!ready) return;
     const root = document.documentElement;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => root.classList.toggle("dark", s.theme === "dark" || (s.theme === "system" && media.matches));
+    const apply = () => {
+      // пустой/неизвестный выбор трактуем как тёмную (дефолт для новых посетителей)
+      const t = s.theme ?? "dark";
+      const isDark = t === "dark" || (t === "system" && media.matches);
+      root.classList.toggle("dark", isDark);
+      root.dataset.theme = isDark ? "dark" : "light";
+      root.style.colorScheme = isDark ? "dark" : "light";
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#060E1C" : "#F5EEDF");
+    };
     apply();
     media.addEventListener("change", apply);
     for (const [k, v] of Object.entries(s.layers)) root.dataset[`l${k}`] = v ? "1" : "0";
