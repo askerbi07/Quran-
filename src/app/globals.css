@@ -195,7 +195,7 @@ body::after {
   -webkit-mask-position: center, center;
   -webkit-mask-repeat: no-repeat, repeat;
   -webkit-mask-composite: source-in;
-  mask-image: radial-gradient(115% 92% at 50% 40%, transparent 38%, black 82%), url("/Quran-/patterns/bw-mask.avif");
+  mask-image: radial-gradient(115% 92% at 50% 40%, rgb(0 0 0 / var(--bg-pattern-center-opacity)) 38%, black 82%), url("/Quran-/patterns/bw-mask.avif");
   mask-size: 100% 100%, 620px auto;
   mask-position: center, center;
   mask-repeat: no-repeat, repeat;
