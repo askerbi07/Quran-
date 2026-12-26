@@ -14,16 +14,16 @@ type Slider = {
   digits: number;
 };
 
-/* Дефолты = зафиксированные значения из globals.css (:root и :root.dark одинаковы).
-   Диапазоны с запасом, чтобы текущие дефолты не упёрлись в границу ползунка. */
+/* Дефолты light = значения из globals.css (:root); дефолты dark = зафиксированные
+   пользователем значения (:root.dark). Диапазоны с запасом, чтобы дефолты не упёрлись в границу ползунка. */
 const SLIDERS: Slider[] = [
-  { prop: "bg-pattern-opacity", label: "Орнамент фона", min: 0, max: 0.6, step: 0.01, def: { light: 0.39, dark: 0.39 }, digits: 2 },
-  { prop: "bg-pattern-center-opacity", label: "Затухание к центру", min: 0, max: 0.5, step: 0.01, def: { light: 0.3, dark: 0.3 }, digits: 2 },
-  { prop: "bg-noise-opacity", label: "Фактура бумаги", min: 0, max: 0.3, step: 0.005, def: { light: 0.1, dark: 0.1 }, digits: 3 },
-  { prop: "bg-vignette-opacity", label: "Виньетка", min: 0, max: 0.8, step: 0.01, def: { light: 0.5, dark: 0.5 }, digits: 2 },
-  { prop: "header-pattern-opacity", label: "Орнамент шапки", min: 0, max: 0.5, step: 0.01, def: { light: 0.24, dark: 0.24 }, digits: 2 },
+  { prop: "bg-pattern-opacity", label: "Орнамент фона", min: 0, max: 0.6, step: 0.01, def: { light: 0.39, dark: 0.6 }, digits: 2 },
+  { prop: "bg-pattern-center-opacity", label: "Затухание к центру", min: 0, max: 0.5, step: 0.01, def: { light: 0.3, dark: 0.5 }, digits: 2 },
+  { prop: "bg-noise-opacity", label: "Фактура бумаги", min: 0, max: 0.3, step: 0.005, def: { light: 0.1, dark: 0.2 }, digits: 3 },
+  { prop: "bg-vignette-opacity", label: "Виньетка", min: 0, max: 0.8, step: 0.01, def: { light: 0.5, dark: 0.8 }, digits: 2 },
+  { prop: "header-pattern-opacity", label: "Орнамент шапки", min: 0, max: 0.5, step: 0.01, def: { light: 0.24, dark: 0.5 }, digits: 2 },
   { prop: "header-tile-opacity", label: "Тайл шапки", min: 0, max: 1, step: 0.01, def: { light: 1, dark: 1 }, digits: 2 },
-  { prop: "hero-overlay-opacity", label: "Затемнение героя", min: 0, max: 1, step: 0.01, def: { light: 0.7, dark: 0.7 }, digits: 2 },
+  { prop: "hero-overlay-opacity", label: "Затемнение героя", min: 0, max: 1, step: 0.01, def: { light: 0.7, dark: 0.68 }, digits: 2 },
   { prop: "card-opacity", label: "Поверхность карточек", min: 0.5, max: 1, step: 0.01, def: { light: 0.94, dark: 0.94 }, digits: 2 },
 ];
 

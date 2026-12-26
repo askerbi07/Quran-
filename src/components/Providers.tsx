@@ -20,26 +20,19 @@ function SettingsSync() {
   useEffect(() => {
     if (!ready) return;
     const root = document.documentElement;
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => {
-      // пустой/неизвестный выбор трактуем как тёмную (дефолт для новых посетителей)
-      const t = s.theme ?? "dark";
-      const isDark = t === "dark" || (t === "system" && media.matches);
-      root.classList.toggle("dark", isDark);
-      root.dataset.theme = isDark ? "dark" : "light";
-      root.style.colorScheme = isDark ? "dark" : "light";
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#060E1C" : "#F5EEDF");
-    };
-    apply();
-    media.addEventListener("change", apply);
+    // Тёмная тема — единственная: светлая отключена, сохранённый выбор и
+    // prefers-color-scheme игнорируются (панель BgControls остаётся доступна).
+    root.classList.add("dark");
+    root.dataset.theme = "dark";
+    root.style.colorScheme = "dark";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#060E1C");
     for (const [k, v] of Object.entries(s.layers)) root.dataset[`l${k}`] = v ? "1" : "0";
     root.dataset.translit = s.translit;
     root.dataset.palette = s.palette;
     root.dataset.afont = s.arabicFont;
     root.style.setProperty("--arabic-size", `${s.arabicSize}px`);
     root.style.setProperty("--text-size", `${s.textSize}px`);
-    return () => media.removeEventListener("change", apply);
-  }, [ready, s.theme, s.layers, s.translit, s.palette, s.arabicFont, s.arabicSize, s.textSize]);
+  }, [ready, s.layers, s.translit, s.palette, s.arabicFont, s.arabicSize, s.textSize]);
 
   return null;
 }

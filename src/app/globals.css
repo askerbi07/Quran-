@@ -115,14 +115,14 @@
   --page-vignette: radial-gradient(130% 100% at 50% 38%, transparent 55%, rgb(2 6 16 / var(--bg-vignette-opacity)) 100%);
   --bw-tint: #a88b52;
   /* зафиксированные значения слоёв (подобраны пользователем); правятся плавающей панелью BgControls */
-  --bg-pattern-opacity: 0.39;
-  --bg-pattern-center-opacity: 0.3;
-  --bg-noise-opacity: 0.1;
-  --bg-vignette-opacity: 0.5;
-  --header-pattern-opacity: 0.24;
+  --bg-pattern-opacity: 0.6;
+  --bg-pattern-center-opacity: 0.5;
+  --bg-noise-opacity: 0.2;
+  --bg-vignette-opacity: 0.8;
+  --header-pattern-opacity: 0.5;
   --header-tile-opacity: 1;
   /* новая панель v2 ярче старой — скрим чуть мягче, чтобы центральная композиция читалась */
-  --hero-overlay-opacity: 0.7;
+  --hero-overlay-opacity: 0.68;
   --card-opacity: 0.94;
   /* overlay на тёмном фоне гасит узор почти в ноль — screen даёт золотое тиснение на бархате */
   --bw-blend: screen;

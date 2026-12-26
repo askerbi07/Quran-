@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSettings } from "@/store/settings";
 import { BASE } from "@/lib/base";
 import { Icon } from "./Icon";
 
@@ -18,12 +17,11 @@ const isActive = (path: string, href: string) => (href === "/" ? path === "/" : 
 
 export function Header() {
   const path = usePathname();
-  const set = useSettings((s) => s.set);
   return (
     <header className="glass sticky top-0 z-30 !border-x-0 !border-t-0">
       <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-2">
         <Link href="/" className="flex items-center gap-[10px] font-extrabold">
-          <img src={`${BASE}/patterns/logo-emblem.svg`} alt="Коран" className="logo-emblem" />
+          <img src={`${BASE}/patterns/logo-emblem.png`} alt="Коран" className="logo-emblem" />
           <span className="logo-text">Коран</span>
         </Link>
         <nav className="ml-auto hidden md:flex" aria-label="Основная навигация">
@@ -38,15 +36,6 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <button
-          className="btn-icon ml-auto md:ml-1"
-          aria-label="Переключить тему (светлая / тёмная)"
-          title="Светлая / тёмная тема"
-          onClick={() => set({ theme: document.documentElement.classList.contains("dark") ? "light" : "dark" })}
-        >
-          <Icon name="sun" className="theme-icon-sun size-5 text-gold-strong" />
-          <Icon name="moon" className="theme-icon-moon size-5 text-gold" />
-        </button>
       </div>
     </header>
   );

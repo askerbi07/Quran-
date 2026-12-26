@@ -24,17 +24,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#060E1C" };
 
 // Тема применяется до первой отрисовки, чтобы не было вспышки.
-// По умолчанию — тёмная; светлая только при явном сохранённом выборе (или «как в системе» + светлая ОС).
+// Тёмная тема единственная: сохранённый выбор («светлая»/«как в системе») игнорируется.
 const themeScript = `(function(){try{
-var t=(JSON.parse(localStorage.getItem('quran-settings')||'{}').state||{}).theme;
-if(t!=='light'&&t!=='dark'&&t!=='system')t='dark';
-var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
 var r=document.documentElement;
-r.classList.toggle('dark',d);
-r.setAttribute('data-theme',d?'dark':'light');
-r.style.colorScheme=d?'dark':'light';
+r.classList.add('dark');
+r.setAttribute('data-theme','dark');
+r.style.colorScheme='dark';
 var m=document.querySelector('meta[name="theme-color"]');
-if(m)m.setAttribute('content',d?'#060E1C':'#F5EEDF');
+if(m)m.setAttribute('content','#060E1C');
 }catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

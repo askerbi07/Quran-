@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { RECITERS } from "@/lib/reciters";
-import { useSettings, type ArabicFont, type Theme } from "@/store/settings";
+import { useSettings, type ArabicFont } from "@/store/settings";
 import ArabicAyah from "./ArabicAyah";
 import { LayerToggles } from "./SurahToolbar";
 import type { Run } from "@/types/quran";
@@ -32,7 +32,6 @@ export default function SettingsPanel({ sample }: { sample: Run[][] }) {
       </section>
 
       <section className="card space-y-5">
-        <Choice<Theme> label="Тема" value={s.theme} onChange={(theme) => s.set({ theme })} options={[["light", "Светлая"], ["dark", "Тёмная"], ["system", "Как в системе"]]} />
         <Choice
           label="Цвета таджвида"
           value={s.palette}
