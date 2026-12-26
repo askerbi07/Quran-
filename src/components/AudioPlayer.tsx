@@ -23,6 +23,8 @@ export default function AudioPlayer() {
   const setSettings = useSettings((s) => s.set);
   const { data, isError } = useSurahAudio(reciter, p.surah);
   const audio = useRef<HTMLAudioElement>(null);
+  // Токен последнего запуска play(): отклонённые промисы старых src не должны глушить новый трек
+  const playToken = useRef(0);
   const [progress, setProgress] = useState(0);
   const [failed, setFailed] = useState<number | null>(null);
 
@@ -38,14 +40,28 @@ export default function AudioPlayer() {
       el.pause();
       return;
     }
+    // Останавливаем старый запрос до смены src: его play()-промис больше не должен мешать новому
+    el.pause();
     el.src = src;
-    if (usePlayer.getState().playing) el.play().catch(() => usePlayer.getState().setPlaying(false));
+    const token = ++playToken.current;
+    if (usePlayer.getState().playing)
+      el.play().catch((err) => {
+        // Устаревший промис (token сменился) или отмена из-за смены src — игнорируем
+        if (playToken.current !== token || err?.name === "AbortError") return;
+        usePlayer.getState().setPlaying(false);
+      });
   }, [src, p.nonce]);
 
   useEffect(() => {
     const el = audio.current;
     if (!el || !el.src || p.surah === null) return;
-    if (p.playing && el.paused) el.play().catch(() => usePlayer.getState().setPlaying(false));
+    if (p.playing && el.paused) {
+      const token = playToken.current;
+      el.play().catch((err) => {
+        if (playToken.current !== token || err?.name === "AbortError") return;
+        usePlayer.getState().setPlaying(false);
+      });
+    }
     if (!p.playing) el.pause();
   }, [p.playing, p.surah]);
 
@@ -74,8 +90,14 @@ export default function AudioPlayer() {
     if (!el || p.surah === null) return;
     const fallback = info?.fallback ?? everyayahUrl(reciterById(reciter), p.surah, p.ayah);
     if (el.src !== fallback) {
+      // Переключение на фолбэк: гасим старый src и запускаем новый play() со свежим токеном
+      el.pause();
+      const token = ++playToken.current;
       el.src = fallback;
-      el.play().catch(() => p.setPlaying(false));
+      el.play().catch((err) => {
+        if (playToken.current !== token || err?.name === "AbortError") return;
+        p.setPlaying(false);
+      });
     } else {
       p.setPlaying(false);
       setFailed(p.nonce);
