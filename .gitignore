@@ -31,6 +31,9 @@ backup_*/
 # binary data (external CDN / database)
 *.qvp
 *.qvl
+# Исключение: зеркало мусхафа в public/mushaf должно быть в репозитории (офлайн-сборка)
+!public/mushaf/*.qvp
+!public/mushaf/*.qvl
 *.db
 *.db-*
 *.mp3

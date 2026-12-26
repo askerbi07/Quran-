@@ -4,7 +4,9 @@ import type { QvpEngine } from "@quran.ws/engine";
 import { cachedBytes } from "./idb";
 import { BASE } from "./base";
 
-const qvpBase = process.env.NEXT_PUBLIC_QVP_BASE || "https://cdn.quran.ws/qvp/v0.8.0";
+// По умолчанию — локальное зеркало в public/mushaf (офлайн, без CDN).
+// Переопределение NEXT_PUBLIC_QVP_BASE (абсолютный URL) оставлено как аварийный фолбэк.
+const qvpBase = process.env.NEXT_PUBLIC_QVP_BASE || "/mushaf";
 /** Относительная база получает basePath экспорта; абсолютная (CDN) остаётся как есть. */
 export const QVP_BASE = qvpBase.startsWith("/") ? `${BASE}${qvpBase}` : qvpBase;
 
