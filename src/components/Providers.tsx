@@ -8,6 +8,10 @@ import AudioPlayer from "./AudioPlayer";
 import BgControls from "./BgControls";
 import TajweedTooltip from "./TajweedTooltip";
 
+/* Флаг панели «Слои фона»: false — панель и её кнопка скрыты на всех страницах,
+   значения слоёв берутся из :root.dark в globals.css. Поставь true, чтобы вернуть BgControls. */
+const ENABLE_BG_CONTROLS = false;
+
 /** Переносит настройки в data-атрибуты <html>: слои переключаются чистым CSS без перерендера. */
 function SettingsSync() {
   const s = useSettings();
@@ -21,7 +25,7 @@ function SettingsSync() {
     if (!ready) return;
     const root = document.documentElement;
     // Тёмная тема — единственная: светлая отключена, сохранённый выбор и
-    // prefers-color-scheme игнорируются (панель BgControls остаётся доступна).
+    // prefers-color-scheme игнорируются (панель BgControls скрыта флагом ENABLE_BG_CONTROLS).
     root.classList.add("dark");
     root.dataset.theme = "dark";
     root.style.colorScheme = "dark";
@@ -52,7 +56,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       {children}
       <TajweedTooltip />
       <AudioPlayer />
-      <BgControls />
+      {ENABLE_BG_CONTROLS && <BgControls />}
     </QueryClientProvider>
   );
 }

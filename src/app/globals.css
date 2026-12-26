@@ -114,7 +114,7 @@
   --page-glow: radial-gradient(1000px 560px at 50% -140px, rgb(64 128 176 / 0.16), transparent 70%);
   --page-vignette: radial-gradient(130% 100% at 50% 38%, transparent 55%, rgb(2 6 16 / var(--bg-vignette-opacity)) 100%);
   --bw-tint: #a88b52;
-  /* зафиксированные значения слоёв (подобраны пользователем); правятся плавающей панелью BgControls */
+  /* зафиксированные значения слоёв (подобраны пользователем); панель BgControls скрыта флагом ENABLE_BG_CONTROLS */
   --bg-pattern-opacity: 0.6;
   --bg-pattern-center-opacity: 0.5;
   --bg-noise-opacity: 0.2;
