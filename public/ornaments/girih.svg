@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#000" stroke-width="1.25" stroke-linejoin="round">
+  <defs>
+    <g id="s">
+      <rect x="-16" y="-16" width="32" height="32"/>
+      <rect x="-16" y="-16" width="32" height="32" transform="rotate(45)"/>
+      <circle r="4.5"/>
+    </g>
+    <path id="d" d="M0 -5 L5 0 L0 5 L-5 0 Z"/>
+  </defs>
+  <use href="#s" x="0" y="0"/>
+  <use href="#s" x="120" y="0"/>
+  <use href="#s" x="0" y="120"/>
+  <use href="#s" x="120" y="120"/>
+  <use href="#s" x="60" y="60"/>
+  <use href="#d" x="60" y="0"/>
+  <use href="#d" x="0" y="60"/>
+  <use href="#d" x="120" y="60"/>
+  <use href="#d" x="60" y="120"/>
+  <path d="M29 29 L44 44 M91 29 L76 44 M29 91 L44 76 M91 91 L76 76" stroke-width="1"/>
+  <circle cx="60" cy="0" r="1.7" fill="#000" stroke="none"/>
+  <circle cx="0" cy="60" r="1.7" fill="#000" stroke="none"/>
+  <circle cx="120" cy="60" r="1.7" fill="#000" stroke="none"/>
+  <circle cx="60" cy="120" r="1.7" fill="#000" stroke="none"/>
+</svg>

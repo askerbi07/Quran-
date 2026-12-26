@@ -1,0 +1,101 @@
+"use client";
+
+import Link from "next/link";
+import { memo, useState } from "react";
+import { RULE_BY_ID } from "@/lib/tajweed";
+import { usePlayer } from "@/store/player";
+import { useSettings } from "@/store/settings";
+import type { Ayah, TafsirGroup, TajweedGroup } from "@/types/quran";
+import ArabicAyah from "./ArabicAyah";
+import FootnoteText from "./FootnoteText";
+import { Icon } from "./Icon";
+import Tafsir from "./Tafsir";
+
+interface Props {
+  surah: number;
+  total: number;
+  data: Ayah;
+  tafsir?: TafsirGroup | null;
+  single?: boolean;
+}
+
+function AyahCard({ surah, total, data, tafsir, single }: Props) {
+  const key = `${surah}:${data.n}`;
+  const active = usePlayer((s) => s.surah === surah && s.ayah === data.n);
+  const playing = usePlayer((s) => s.playing && s.surah === surah && s.ayah === data.n);
+  const bookmarked = useSettings((s) => s.bookmarks.includes(key));
+  const toggleBookmark = useSettings((s) => s.toggleBookmark);
+  const [rules, setRules] = useState(false);
+
+  const present = [...new Set(data.w.flat().flatMap((r) => (typeof r === "string" ? [] : [r[0]])))] as TajweedGroup[];
+
+  const onPlay = () => {
+    const player = usePlayer.getState();
+    if (active) player.setPlaying(!player.playing);
+    else player.playAyah(surah, data.n, total);
+  };
+
+  return (
+    <article
+      id={`ayah-${surah}-${data.n}`}
+      data-ayah={key}
+      aria-current={active ? "true" : undefined}
+      className={`card ayah-card scroll-mt-24 space-y-4 ${active ? "ayah-active" : ""}`}
+    >
+      <header className="flex items-center justify-between gap-2">
+        <Link href={`/${key}`} className="badge" aria-label={`Аят ${key}`}>
+          {key}
+        </Link>
+        <div className="flex items-center">
+          <Link href={`/page/${data.page}`} className="muted mr-2 text-xs hover:underline">
+            стр. {data.page} · джуз {data.juz}
+          </Link>
+          <button className="btn-icon layer-audio" onClick={onPlay} aria-label={playing ? `Пауза, аят ${key}` : `Слушать аят ${key}`}>
+            <Icon name={playing ? "pause" : "play"} />
+          </button>
+          <button
+            className={`btn-icon ${bookmarked ? "text-gold-strong" : "opacity-40"}`}
+            onClick={() => toggleBookmark(key)}
+            aria-pressed={bookmarked}
+            aria-label={`Закладка на аят ${key}`}
+          >
+            <Icon name="bookmark" />
+          </button>
+        </div>
+      </header>
+
+      <ArabicAyah words={data.w} surah={surah} ayah={data.n} />
+
+      {present.length > 0 && (
+        <div className="layer-tajweed text-xs">
+          <button className="muted underline-offset-2 hover:underline" aria-expanded={rules} onClick={() => setRules(!rules)}>
+            Правила в этом аяте ({present.length})
+          </button>
+          {rules && (
+            <ul className="fade-in mt-2 grid gap-1 sm:grid-cols-2">
+              {present.map((g) => (
+                <li key={g} className="flex items-center gap-2">
+                  <span className="size-3 shrink-0 rounded-full" style={{ background: `var(--tj-${g})` }} />
+                  {RULE_BY_ID[g].title}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      <p className="layer-translit translit-lat italic leading-relaxed text-emerald-text" lang="ar-Latn">
+        {data.lat}
+      </p>
+      <p className="layer-translit translit-cyr italic leading-relaxed text-emerald-text">{data.cyr}</p>
+
+      <p className="layer-translation font-bold leading-relaxed" style={{ fontSize: "var(--text-size)" }}>
+        <FootnoteText text={data.tr} notes={data.fn} />
+      </p>
+
+      <Tafsir surah={surah} ayah={data.n} initial={tafsir} defaultOpen={single} />
+    </article>
+  );
+}
+
+export default memo(AyahCard);

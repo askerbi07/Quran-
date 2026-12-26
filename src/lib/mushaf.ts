@@ -1,0 +1,31 @@
+"use client";
+
+import type { QvpEngine } from "@quran.ws/engine";
+import { cachedBytes } from "./idb";
+
+export const QVP_BASE = process.env.NEXT_PUBLIC_QVP_BASE || "https://cdn.quran.ws/qvp/v0.8.0";
+
+export const pageUrls = (p: number) => {
+  const name = String(p).padStart(3, "0");
+  return { qvp: `${QVP_BASE}/${name}.qvp`, qvl: `${QVP_BASE}/${name}.qvl` };
+};
+
+let enginePromise: Promise<{ engine: QvpEngine; mod: typeof import("@quran.ws/engine") }> | null = null;
+
+/** Wasm-движок инициализируется один раз на вкладку. */
+export function loadEngine() {
+  enginePromise ??= (async () => {
+    const mod = await import("@quran.ws/engine");
+    const engine = await mod.QvpEngine.init(await cachedBytes("/engine/qvp_ffi.wasm"));
+    return { engine, mod };
+  })().catch((e) => {
+    enginePromise = null;
+    throw e;
+  });
+  return enginePromise;
+}
+
+export async function prefetchPage(p: number) {
+  const u = pageUrls(p);
+  await Promise.all([cachedBytes(u.qvp), cachedBytes(u.qvl)]);
+}

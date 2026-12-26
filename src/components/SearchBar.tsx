@@ -1,0 +1,29 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { parseRef } from "@/lib/text";
+import { Icon } from "./Icon";
+
+/** Быстрый переход «2:255» или полнотекстовый поиск. */
+export default function SearchBar({ initial = "" }: { initial?: string }) {
+  const router = useRouter();
+  return (
+    <form
+      role="search"
+      action="/search"
+      className="flex gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
+        if (!q) return;
+        const ref = parseRef(q);
+        router.push(ref ? `/${ref.surah}${ref.ayah ? `:${ref.ayah}` : ""}` : `/search?q=${encodeURIComponent(q)}`);
+      }}
+    >
+      <input key={initial} name="q" type="search" defaultValue={initial} className="field min-w-0 flex-1" placeholder="2:255, «милосердный», الرحمن…" aria-label="Поиск по Корану или переход к аяту" />
+      <button className="btn" aria-label="Найти">
+        <Icon name="search" />
+      </button>
+    </form>
+  );
+}

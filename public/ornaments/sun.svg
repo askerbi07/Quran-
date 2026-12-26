@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-50 -50 100 100" fill="none" stroke="#000" stroke-linejoin="round">
+  <defs>
+    <g id="ray">
+      <path d="M0 -47 L3.4 -27 L0 -23 L-3.4 -27 Z" fill="#000" stroke="none"/>
+      <path d="M0 -44 L1.6 -36 L0 -33.5 L-1.6 -36 Z" fill="none" stroke-width="0.9"/>
+    </g>
+  </defs>
+  <circle r="15" fill="#000" stroke="none"/>
+  <circle r="20.5" stroke-width="1.4"/>
+  <circle r="24" stroke-width="0.8" stroke-dasharray="1.6 3.4"/>
+  <g>
+    <use href="#ray" transform="rotate(0)"/>
+    <use href="#ray" transform="rotate(22.5)"/>
+    <use href="#ray" transform="rotate(45)"/>
+    <use href="#ray" transform="rotate(67.5)"/>
+    <use href="#ray" transform="rotate(90)"/>
+    <use href="#ray" transform="rotate(112.5)"/>
+    <use href="#ray" transform="rotate(135)"/>
+    <use href="#ray" transform="rotate(157.5)"/>
+    <use href="#ray" transform="rotate(180)"/>
+    <use href="#ray" transform="rotate(202.5)"/>
+    <use href="#ray" transform="rotate(225)"/>
+    <use href="#ray" transform="rotate(247.5)"/>
+    <use href="#ray" transform="rotate(270)"/>
+    <use href="#ray" transform="rotate(292.5)"/>
+    <use href="#ray" transform="rotate(315)"/>
+    <use href="#ray" transform="rotate(337.5)"/>
+  </g>
+  <path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2 Z" fill="#f3ddb8" stroke="none"/>
+</svg>
