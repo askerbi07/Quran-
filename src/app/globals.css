@@ -45,7 +45,7 @@
   /* bw-орнамент на общем фоне: перекраска mask-image + background-color, затухание к центру */
   --bw-tint: #b8965a;
   --bw-blend: multiply;
-  /* зафиксированные значения слоёв (подобраны пользователем; панель ползунков скрыта) */
+  /* зафиксированные значения слоёв (подобраны пользователем); правятся плавающей панелью BgControls */
   --bg-pattern-opacity: 0.39;
   --bg-pattern-center-opacity: 0.3;
   --bg-noise-opacity: 0.1;
@@ -114,7 +114,7 @@
   --page-glow: radial-gradient(1000px 560px at 50% -140px, rgb(64 128 176 / 0.16), transparent 70%);
   --page-vignette: radial-gradient(130% 100% at 50% 38%, transparent 55%, rgb(2 6 16 / var(--bg-vignette-opacity)) 100%);
   --bw-tint: #a88b52;
-  /* зафиксированные значения слоёв (подобраны пользователем; панель ползунков скрыта) */
+  /* зафиксированные значения слоёв (подобраны пользователем); правятся плавающей панелью BgControls */
   --bg-pattern-opacity: 0.39;
   --bg-pattern-center-opacity: 0.3;
   --bg-noise-opacity: 0.1;

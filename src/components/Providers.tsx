@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useSettings } from "@/store/settings";
 import { BASE } from "@/lib/base";
 import AudioPlayer from "./AudioPlayer";
+import BgControls from "./BgControls";
 import TajweedTooltip from "./TajweedTooltip";
 
 /** Переносит настройки в data-атрибуты <html>: слои переключаются чистым CSS без перерендера. */
@@ -58,6 +59,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       {children}
       <TajweedTooltip />
       <AudioPlayer />
+      <BgControls />
     </QueryClientProvider>
   );
 }
