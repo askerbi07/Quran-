@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { BASE } from "@/lib/base";
 import { parseRef } from "@/lib/text";
 import { Icon } from "./Icon";
 
@@ -10,7 +11,7 @@ export default function SearchBar({ initial = "" }: { initial?: string }) {
   return (
     <form
       role="search"
-      action="/search"
+      action={`${BASE}/search`}
       className="flex gap-2"
       onSubmit={(e) => {
         e.preventDefault();

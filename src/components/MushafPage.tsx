@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cachedBytes } from "@/lib/idb";
+import { BASE } from "@/lib/base";
 import { loadEngine, pageUrls, prefetchPage } from "@/lib/mushaf";
 import { RULE_BY_ID, groupOfClass, ruleColor } from "@/lib/tajweed";
 import { toArabicDigits } from "@/lib/text";
@@ -108,7 +109,7 @@ export default function MushafPage({ page: pageNo, juz, surahs, ayahs, qr, child
         loadEngine(),
         cachedBytes(urls.qvp),
         cachedBytes(urls.qvl).catch(() => null),
-        cachedBytes(`/tajweed/${scheme}.qtd`),
+        cachedBytes(`${BASE}/tajweed/${scheme}.qtd`),
       ]);
       if (cancelled || !canvas.current) return;
       const p = engine.loadPage(qvp);

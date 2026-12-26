@@ -7,6 +7,7 @@ import SearchBar from "@/components/SearchBar";
 import SurahToolbar from "@/components/SurahToolbar";
 import { TajweedBanner } from "@/components/TajweedLegend";
 import { getAyahs, getSurah, getSurahs, getTafsirFor } from "@/lib/data";
+import { BASE } from "@/lib/base";
 import { parseRef } from "@/lib/text";
 
 type Props = { params: Promise<{ ref: string }> };
@@ -14,7 +15,15 @@ type Props = { params: Promise<{ ref: string }> };
 export const revalidate = 86400;
 
 export async function generateStaticParams() {
-  return (await getSurahs()).map((s) => ({ ref: String(s.n) }));
+  const surahs = await getSurahs();
+  const refs = surahs.flatMap((s) => [
+    String(s.n),
+    ...Array.from({ length: s.ayahs }, (_, i) => `${s.n}:${i + 1}`),
+  ]);
+  // Файловые системы Windows запрещают ":" в именах — страницы вида /26:78
+  // генерируются только в CI (Linux). Локально на Windows они пропускаются.
+  if (process.platform === "win32") return refs.filter((r) => !r.includes(":")).map((ref) => ({ ref }));
+  return refs.map((ref) => ({ ref }));
 }
 
 async function resolve(params: Props["params"]) {
@@ -31,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ayahs = await getAyahs(surah.n);
   const title = ayah ? `Сура ${surah.n} «${surah.ru}», аят ${ayah}` : `Сура ${surah.n} «${surah.ru}» (${surah.meaning})`;
   const description = ayahs[(ayah ?? 1) - 1].tr.replace(/\[\[\d+\]\]/g, "").slice(0, 160);
-  const url = `/${surah.n}${ayah ? `:${ayah}` : ""}`;
+  const url = `${BASE}/${surah.n}${ayah ? `:${ayah}` : ""}/`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: "article", locale: "ru_RU" } };
 }
 

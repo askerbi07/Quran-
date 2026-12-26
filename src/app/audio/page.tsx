@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import AudioHub from "@/components/AudioHub";
+import { BASE } from "@/lib/base";
 import { getSurahs } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Аудио — слушать Коран", alternates: { canonical: "/audio" } };
+export const metadata: Metadata = { title: "Аудио — слушать Коран", alternates: { canonical: `${BASE}/audio/` } };
 
 export default async function Audio() {
   return (

@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import Providers from "@/components/Providers";
 import { BottomNav, Header } from "@/components/Nav";
+import { BASE } from "@/lib/base";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin", "cyrillic"], variable: "--font-manrope" });
@@ -12,12 +13,12 @@ const scheherazade = Scheherazade_New({ subsets: ["arabic"], weight: "400", vari
 const kfgqpc = localFont({ src: "../../public/fonts/UthmanicHafs.ttf", variable: "--font-kfgqpc", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://askerbi07.github.io/Quran-"),
   title: { default: "Коран с цветным таджвидом — читать онлайн на русском", template: "%s · Коран с таджвидом" },
   description: "Коран с цветным таджвидом Dar Al-Ma'arifah: арабский текст, транслитерация, перевод Эльмира Кулиева, толкование ас-Саади и аудио.",
   openGraph: { type: "website", locale: "ru_RU", siteName: "Коран с таджвидом" },
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/icon.svg" },
+  icons: { icon: `${BASE}/icon.svg` },
 };
 
 export const viewport: Viewport = { themeColor: "#0d5f4f" };

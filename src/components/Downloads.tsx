@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { cachedBytes, cachedKeys, clearCache } from "@/lib/idb";
 import { QVP_BASE, prefetchPage } from "@/lib/mushaf";
+import { BASE } from "@/lib/base";
+import { fetchSurahAudio } from "@/lib/audio";
 import { useSettings } from "@/store/settings";
-import type { AyahAudio, Surah } from "@/types/quran";
+import type { Surah } from "@/types/quran";
 
 async function pool<T>(items: T[], size: number, fn: (item: T) => Promise<void>) {
   let i = 0;
@@ -51,21 +53,24 @@ export default function Downloads({ juzPages, surahs }: { juzPages: number[][]; 
   };
 
   const downloadPages = async (label: string, pages: number[]) => {
-    await cachedBytes("/engine/qvp_ffi.wasm");
-    await cachedBytes("/tajweed/dar-al-maarifa.qtd");
+    await cachedBytes(`${BASE}/engine/qvp_ffi.wasm`);
+    await cachedBytes(`${BASE}/tajweed/dar-al-maarifa.qtd`);
     const cache = await caches.open("quran-pages");
     await run(label, pages, async (p) => {
       await prefetchPage(p);
-      await cache.add(`/page/${p}`);
+      await cache.add(`${BASE}/page/${p}`);
     });
   };
 
   const downloadSurah = async () => {
-    const res = await fetch(`/api/audio/${reciter}/${surah}`);
-    if (!res.ok) return setMessage("Аудио сейчас недоступно");
-    const { ayahs } = (await res.json()) as { ayahs: AyahAudio[] };
+    let ayahs;
+    try {
+      ({ ayahs } = await fetchSurahAudio(reciter, surah));
+    } catch {
+      return setMessage("Аудио сейчас недоступно");
+    }
     const [audio, pages] = await Promise.all([caches.open("quran-audio"), caches.open("quran-pages")]);
-    await Promise.all([pages.add(`/${surah}`), pages.add(`/api/tafsir/${surah}`), pages.add(`/api/audio/${reciter}/${surah}`)]).catch(() => {});
+    await Promise.all([pages.add(`${BASE}/${surah}`), pages.add(`${BASE}/data/tafsir/${surah}.json`)]).catch(() => {});
     await run(`Сура ${surah}: аудио и текст`, ayahs, async (a) => {
       const r = await fetch(a.url);
       if (!r.ok) throw new Error();
@@ -144,7 +149,7 @@ export default function Downloads({ juzPages, surahs }: { juzPages: number[][]; 
             ["arabic", "Арабский текст"],
           ].map(([k, label]) => (
             <li key={k}>
-              <a className="btn-outline" href={`/api/download/${k}`} download>
+              <a className="btn-outline" href={`${BASE}/downloads/${k}.json`} download>
                 {label}
               </a>
             </li>

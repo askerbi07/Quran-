@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useSettings } from "@/store/settings";
+import { BASE } from "@/lib/base";
 import AudioPlayer from "./AudioPlayer";
 import TajweedTooltip from "./TajweedTooltip";
 
@@ -39,7 +40,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register(`${BASE}/sw.js`).catch(() => {});
     }
   }, []);
 

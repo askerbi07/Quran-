@@ -2,9 +2,11 @@
 const STATIC = "quran-static-v1";
 const PAGES = "quran-pages";
 const AUDIO = "quran-audio";
+/* База экспорта: sw.js лежит в /Quran-/sw.js, значит и всё под /Quran-/ */
+const BASE = new URL("./", self.location).pathname;
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(PAGES).then((c) => c.add("/")).catch(() => {}));
+  e.waitUntil(caches.open(PAGES).then((c) => c.add(BASE)).catch(() => {}));
   self.skipWaiting();
 });
 
@@ -51,7 +53,7 @@ async function networkFirst(request) {
     if (res.ok) (await caches.open(PAGES)).put(request, res.clone());
     return res;
   } catch (err) {
-    const hit = (await caches.match(request)) || (request.mode === "navigate" && ((await caches.match(new URL(request.url).pathname)) || (await caches.match("/"))));
+    const hit = (await caches.match(request)) || (request.mode === "navigate" && ((await caches.match(new URL(request.url).pathname)) || (await caches.match(BASE))));
     if (hit) return hit;
     throw err;
   }
@@ -63,7 +65,7 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(request.url);
   if (url.pathname.endsWith(".mp3")) return e.respondWith(audioResponse(request));
   if (url.origin !== location.origin) return;
-  if (/^\/(_next\/static|engine|tajweed|fonts|mushaf|ornaments)\//.test(url.pathname)) return e.respondWith(cacheFirst(request));
-  if (url.pathname.startsWith("/api/download") || url.pathname === "/api/health") return;
+  const STATIC_DIRS = ["_next/static/", "engine/", "tajweed/", "fonts/", "mushaf/", "ornaments/"];
+  if (STATIC_DIRS.some((p) => url.pathname.startsWith(BASE + p))) return e.respondWith(cacheFirst(request));
   e.respondWith(networkFirst(request));
 });

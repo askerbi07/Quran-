@@ -2,8 +2,11 @@
 
 import type { QvpEngine } from "@quran.ws/engine";
 import { cachedBytes } from "./idb";
+import { BASE } from "./base";
 
-export const QVP_BASE = process.env.NEXT_PUBLIC_QVP_BASE || "https://cdn.quran.ws/qvp/v0.8.0";
+const qvpBase = process.env.NEXT_PUBLIC_QVP_BASE || "https://cdn.quran.ws/qvp/v0.8.0";
+/** Относительная база получает basePath экспорта; абсолютная (CDN) остаётся как есть. */
+export const QVP_BASE = qvpBase.startsWith("/") ? `${BASE}${qvpBase}` : qvpBase;
 
 export const pageUrls = (p: number) => {
   const name = String(p).padStart(3, "0");
@@ -16,7 +19,7 @@ let enginePromise: Promise<{ engine: QvpEngine; mod: typeof import("@quran.ws/en
 export function loadEngine() {
   enginePromise ??= (async () => {
     const mod = await import("@quran.ws/engine");
-    const engine = await mod.QvpEngine.init(await cachedBytes("/engine/qvp_ffi.wasm"));
+    const engine = await mod.QvpEngine.init(await cachedBytes(`${BASE}/engine/qvp_ffi.wasm`));
     return { engine, mod };
   })().catch((e) => {
     enginePromise = null;

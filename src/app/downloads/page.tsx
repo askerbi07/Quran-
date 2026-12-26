@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Downloads from "@/components/Downloads";
+import { BASE } from "@/lib/base";
 import { getPages, getSurahs } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Скачать для офлайна", alternates: { canonical: "/downloads" } };
+export const metadata: Metadata = { title: "Скачать для офлайна", alternates: { canonical: `${BASE}/downloads/` } };
 
 export default async function Page() {
   const [pages, surahs] = await Promise.all([getPages(), getSurahs()]);

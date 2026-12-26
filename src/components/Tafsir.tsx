@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { BASE } from "@/lib/base";
 import type { TafsirGroup } from "@/types/quran";
 
 export function useTafsir(surah: number, enabled: boolean) {
@@ -9,7 +10,7 @@ export function useTafsir(surah: number, enabled: boolean) {
     queryKey: ["tafsir", surah],
     enabled,
     queryFn: async () => {
-      const res = await fetch(`/api/tafsir/${surah}`);
+      const res = await fetch(`${BASE}/data/tafsir/${surah}.json`);
       if (!res.ok) throw new Error("tafsir");
       return (await res.json()) as TafsirGroup[];
     },

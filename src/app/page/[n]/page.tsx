@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
@@ -7,9 +6,15 @@ import ArabicAyah from "@/components/ArabicAyah";
 import MushafPage from "@/components/MushafPage";
 import ReadingTracker from "@/components/ReadingTracker";
 import TajweedLegend, { TajweedBanner } from "@/components/TajweedLegend";
-import { getPage } from "@/lib/data";
+import { BASE } from "@/lib/base";
+import { getPages, getPage } from "@/lib/data";
 
 type Props = { params: Promise<{ n: string }> };
+
+export async function generateStaticParams() {
+  const pages = await getPages();
+  return pages.map((p) => ({ n: String(p.p) }));
+}
 
 async function load(params: Props["params"]) {
   const n = Number((await params).n);
@@ -24,16 +29,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: `Страница ${n} из 604: цветной таджвид в схеме Dar Al-Ma'arifah.`,
-    alternates: { canonical: `/page/${n}` },
-    openGraph: { title, url: `/page/${n}` },
+    alternates: { canonical: `${BASE}/page/${n}/` },
+    openGraph: { title, url: `${BASE}/page/${n}/` },
   };
 }
 
 export default async function Page({ params }: Props) {
   const { n, meta, ayahs, surahs } = await load(params);
-  const h = await headers();
-  const origin = process.env.NEXT_PUBLIC_SITE_URL || `${h.get("x-forwarded-proto") ?? "https"}://${h.get("x-forwarded-host") ?? h.get("host")}`;
-  const qr = await QRCode.toDataURL(`${origin}/page/${n}`, { margin: 0, width: 156 });
+  const qr = await QRCode.toDataURL(`${process.env.NEXT_PUBLIC_SITE_URL || "https://askerbi07.github.io/Quran-"}/page/${n}`, { margin: 0, width: 156 });
 
   return (
     <div className="mx-auto max-w-xl space-y-4">

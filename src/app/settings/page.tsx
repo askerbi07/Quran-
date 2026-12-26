@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import SettingsPanel from "@/components/SettingsPanel";
+import { BASE } from "@/lib/base";
 import { TajweedBanner, TajweedPoster } from "@/components/TajweedLegend";
 import { getAyahs } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Настройки и правила таджвида", alternates: { canonical: "/settings" } };
+export const metadata: Metadata = { title: "Настройки и правила таджвида", alternates: { canonical: `${BASE}/settings/` } };
 
 export default async function Settings() {
   const sample = (await getAyahs(1))[0].w;

@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSurah, getTafsir } from "@/lib/data";
+import { getSurah, getSurahs, getTafsir } from "@/lib/data";
+import { BASE } from "@/lib/base";
 
 type Props = { params: Promise<{ surah: string }> };
+
+export async function generateStaticParams() {
+  return (await getSurahs()).map((s) => ({ surah: String(s.n) }));
+}
 
 async function load(params: Props["params"]) {
   const n = Number((await params).surah);
@@ -14,7 +19,7 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await load(params);
-  return { title: `Тафсир ас-Саади: сура «${s.ru}»`, alternates: { canonical: `/tafsir/${s.n}` } };
+  return { title: `Тафсир ас-Саади: сура «${s.ru}»`, alternates: { canonical: `${BASE}/tafsir/${s.n}/` } };
 }
 
 export default async function TafsirPage({ params }: Props) {

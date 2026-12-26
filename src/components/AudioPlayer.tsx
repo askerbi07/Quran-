@@ -4,20 +4,16 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { RECITERS, everyayahUrl, reciterById } from "@/lib/reciters";
+import { fetchSurahAudio } from "@/lib/audio";
 import { usePlayer } from "@/store/player";
 import { useSettings } from "@/store/settings";
-import type { AyahAudio } from "@/types/quran";
 import { Icon } from "./Icon";
 
 export function useSurahAudio(reciter: string, surah: number | null) {
   return useQuery({
     queryKey: ["audio", reciter, surah],
     enabled: surah !== null,
-    queryFn: async () => {
-      const res = await fetch(`/api/audio/${reciter}/${surah}`);
-      if (!res.ok) throw new Error("audio");
-      return (await res.json()) as { ayahs: AyahAudio[] };
-    },
+    queryFn: async () => fetchSurahAudio(reciter, surah!),
   });
 }
 
