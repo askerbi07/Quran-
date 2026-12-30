@@ -27,7 +27,7 @@ export default async function TafsirPage({ params }: Props) {
   const groups = await getTafsir(surah.n);
   return (
     <article className="space-y-4">
-      <h1 className="text-2xl font-extrabold">
+      <h1 className="page-title">
         Толкование ас-Саади: {surah.n}. {surah.ru}
       </h1>
       <Link className="btn-outline" href={`/${surah.n}`}>

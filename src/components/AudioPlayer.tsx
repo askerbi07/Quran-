@@ -115,17 +115,17 @@ export default function AudioPlayer() {
         onTimeUpdate={(e) => setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || 1))}
       />
       {p.surah !== null && (
-        <section aria-label="Аудиоплеер" className="fixed inset-x-0 bottom-16 z-40 px-3 md:bottom-4">
-          <div className="glass mx-auto max-w-2xl overflow-hidden rounded-2xl shadow-2xl">
-            <div className="h-1 bg-gold/30">
-              <div className="h-full bg-gold" style={{ width: `${progress * 100}%` }} />
+        <section data-player aria-label="Аудиоплеер" className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 px-3 md:bottom-4">
+          <div className="player mx-auto max-w-2xl">
+            <div className="mx-4 h-1.5 overflow-hidden rounded-full bg-tint">
+              <div className="h-full rounded-full bg-emerald" style={{ width: `${progress * 100}%` }} />
             </div>
-            <div className="flex flex-wrap items-center gap-1 p-2">
+            <div className="flex flex-wrap items-center gap-1 px-2 pt-1.5 pb-2">
               <button className="btn-icon" onClick={() => p.step(-1)} aria-label="Предыдущий аят">
                 <Icon name="prev" />
               </button>
               <button
-                className="btn-icon bg-emerald text-white hover:bg-emerald"
+                className="btn-icon btn-icon-primary"
                 onClick={() => p.setPlaying(!p.playing)}
                 aria-label={p.playing ? "Пауза" : "Воспроизвести"}
               >
@@ -134,11 +134,11 @@ export default function AudioPlayer() {
               <button className="btn-icon" onClick={() => p.step(1)} aria-label="Следующий аят">
                 <Icon name="next" />
               </button>
-              <Link href={`/${p.surah}:${p.ayah}`} className="min-w-14 flex-1 px-1 text-sm font-semibold tabular-nums sm:flex-none" aria-live="polite">
+              <Link href={`/${p.surah}:${p.ayah}`} className="inline-flex min-h-11 min-w-12 flex-1 items-center justify-center text-sm font-extrabold tabular-nums sm:flex-none" aria-live="polite">
                 {p.surah}:{p.ayah}
               </Link>
               <select
-                className="field order-last w-full min-w-0 !py-1.5 text-sm sm:order-none sm:w-auto sm:flex-1"
+                className="field order-last w-full min-w-0 !rounded-full !py-1.5 sm:order-none sm:w-auto sm:flex-1"
                 value={reciter}
                 onChange={(e) => setSettings({ reciter: e.target.value })}
                 aria-label="Чтец"
@@ -150,7 +150,7 @@ export default function AudioPlayer() {
                 ))}
               </select>
               <button
-                className={`btn-icon ${p.repeat ? "text-gold-strong" : "opacity-50"}`}
+                className={`btn-icon ${p.repeat ? "bg-tint !text-gold-strong" : "opacity-60"}`}
                 onClick={p.toggleRepeat}
                 aria-pressed={p.repeat}
                 aria-label="Повторять аят"

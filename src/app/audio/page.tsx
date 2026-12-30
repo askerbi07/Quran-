@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Аудио — слушать Кор
 export default async function Audio() {
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-extrabold">Слушать Коран</h1>
+      <h1 className="page-title">Слушать Коран</h1>
       <AudioHub surahs={await getSurahs()} />
     </div>
   );

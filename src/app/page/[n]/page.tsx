@@ -53,11 +53,11 @@ export default async function Page({ params }: Props) {
           <ArabicAyah key={a.key} words={a.ayah.w} surah={a.surah} ayah={a.ayah.n} />
         ))}
       </MushafPage>
-      <details className="card" open>
-        <summary className="cursor-pointer font-semibold text-emerald-text">Легенда цветов таджвида</summary>
+      <details className="card tj-dark" open>
+        <summary className="min-h-11 cursor-pointer content-center font-extrabold text-emerald-text">Легенда цветов таджвида</summary>
         <p className="muted my-2 text-xs">Нажмите на правило, чтобы включить или выключить его цвет на странице.</p>
         <TajweedLegend interactive />
-        <Link href="/settings#legend" className="mt-2 inline-block text-sm underline">
+        <Link href="/settings#legend" className="text-link mt-2 text-sm">
           Подробные правила и условные обозначения
         </Link>
       </details>

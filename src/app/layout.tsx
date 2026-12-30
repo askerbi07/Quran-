@@ -1,14 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri_Quran, Manrope, Scheherazade_New } from "next/font/google";
+import { Amiri, Amiri_Quran, Lora, Manrope, Scheherazade_New } from "next/font/google";
 import localFont from "next/font/local";
 import Link from "next/link";
 import Providers from "@/components/Providers";
 import { BottomNav, Header } from "@/components/Nav";
 import { BASE } from "@/lib/base";
+import { THEME_COLOR, themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin", "cyrillic"], variable: "--font-manrope" });
-const amiri = Amiri_Quran({ subsets: ["arabic"], weight: "400", variable: "--font-amiri", preload: false });
+const lora = Lora({ subsets: ["latin", "cyrillic"], variable: "--font-lora" });
+const amiri = Amiri({ subsets: ["arabic"], weight: "400", variable: "--font-amiri", preload: false });
+const amiriQuran = Amiri_Quran({ subsets: ["arabic"], weight: "400", variable: "--font-amiri-quran", preload: false });
 const scheherazade = Scheherazade_New({ subsets: ["arabic"], weight: "400", variable: "--font-scheherazade", preload: false });
 const kfgqpc = localFont({ src: "../../public/fonts/UthmanicHafs.ttf", variable: "--font-kfgqpc", display: "swap" });
 
@@ -21,36 +24,25 @@ export const metadata: Metadata = {
   icons: { icon: `${BASE}/icon.svg` },
 };
 
-export const viewport: Viewport = { themeColor: "#060E1C" };
-
-// Тема применяется до первой отрисовки, чтобы не было вспышки.
-// Тёмная тема единственная: сохранённый выбор («светлая»/«как в системе») игнорируется.
-const themeScript = `(function(){try{
-var r=document.documentElement;
-r.classList.add('dark');
-r.setAttribute('data-theme','dark');
-r.style.colorScheme='dark';
-var m=document.querySelector('meta[name="theme-color"]');
-if(m)m.setAttribute('content','#060E1C');
-}catch(e){}})();`;
+export const viewport: Viewport = { themeColor: THEME_COLOR.light, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`dark ${manrope.variable} ${amiri.variable} ${scheherazade.variable} ${kfgqpc.variable}`} data-theme="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+    <html lang="ru" className={`${manrope.variable} ${lora.variable} ${amiri.variable} ${amiriQuran.variable} ${scheherazade.variable} ${kfgqpc.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans">
         <Providers>
-          <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-emerald focus:p-3 focus:text-white">
+          <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-full focus:bg-emerald focus:px-4 focus:py-3 focus:text-on-accent">
             К содержимому
           </a>
           <Header />
-          <main id="main" className="mx-auto w-full max-w-3xl px-4 pt-5 pb-48">
+          <main id="main" className="mx-auto w-full max-w-[60rem] px-4 pt-5 pb-10">
             {children}
           </main>
-          <footer className="site-footer muted mx-auto max-w-3xl px-6 pt-6 pb-44 text-center text-xs leading-relaxed md:pb-32">
-            <p className="ornament mb-3">۞</p>
+          <footer className="site-footer muted mx-auto max-w-3xl px-6 pt-4 pb-28 text-center text-xs leading-relaxed md:pb-12">
+            <p className="ornament mb-4">۞</p>
             <p>
               Страницы и разметка таджвида:{" "}
               <a className="underline" href="https://github.com/quran-ws/quran-engine">
@@ -60,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               spa5k/tafsir_api. Транслитерация — fawazahmed0/quran-api и AlQuran Cloud. Аудио и тайминги — Quran Foundation и EveryAyah.
             </p>
             <p className="mt-2">
-              <Link className="underline" href="/downloads">
+              <Link className="text-link" href="/downloads">
                 Скачать для офлайна
               </Link>
             </p>

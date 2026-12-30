@@ -4,12 +4,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useSettings } from "@/store/settings";
 import { BASE } from "@/lib/base";
+import { applyTheme } from "@/lib/theme";
 import AudioPlayer from "./AudioPlayer";
 import BgControls from "./BgControls";
 import TajweedTooltip from "./TajweedTooltip";
 
 /* Флаг панели «Слои фона»: false — панель и её кнопка скрыты на всех страницах,
-   значения слоёв берутся из :root.dark в globals.css. Поставь true, чтобы вернуть BgControls. */
+   в новом «бумажном» стиле фоновые слои не используются. Поставь true, чтобы вернуть BgControls. */
 const ENABLE_BG_CONTROLS = false;
 
 /** Переносит настройки в data-атрибуты <html>: слои переключаются чистым CSS без перерендера. */
@@ -23,13 +24,17 @@ function SettingsSync() {
 
   useEffect(() => {
     if (!ready) return;
+    applyTheme(s.theme);
+    if (s.theme !== "system") return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => applyTheme("system");
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [ready, s.theme]);
+
+  useEffect(() => {
+    if (!ready) return;
     const root = document.documentElement;
-    // Тёмная тема — единственная: светлая отключена, сохранённый выбор и
-    // prefers-color-scheme игнорируются (панель BgControls скрыта флагом ENABLE_BG_CONTROLS).
-    root.classList.add("dark");
-    root.dataset.theme = "dark";
-    root.style.colorScheme = "dark";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#060E1C");
     for (const [k, v] of Object.entries(s.layers)) root.dataset[`l${k}`] = v ? "1" : "0";
     root.dataset.translit = s.translit;
     root.dataset.palette = s.palette;

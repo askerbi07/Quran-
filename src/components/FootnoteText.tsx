@@ -17,7 +17,7 @@ export default function FootnoteText({ text, notes }: { text: string; notes?: Fo
         return (
           <span key={i} className="relative">
             <button
-              className="px-0.5 align-super text-xs font-bold text-emerald-text"
+              className="footnote-ref px-0.5 align-super text-xs font-extrabold text-emerald-text"
               aria-expanded={open === n}
               aria-label={`Сноска ${n}`}
               onClick={() => setOpen(open === n ? null : n)}
@@ -26,7 +26,7 @@ export default function FootnoteText({ text, notes }: { text: string; notes?: Fo
               {n}
             </button>
             {open === n && (
-              <span role="note" className="glass absolute left-0 top-6 z-30 block w-64 rounded-xl p-3 text-sm font-normal shadow-xl">
+              <span role="note" className="popover absolute left-0 top-6 z-30 block w-64 max-w-[70vw] p-3 text-sm font-normal">
                 {note.text}
               </span>
             )}

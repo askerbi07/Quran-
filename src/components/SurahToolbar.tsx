@@ -21,11 +21,11 @@ export function LayerToggles() {
   return (
     <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Отображаемые слои">
       {LAYER_LABELS.map(([k, label]) => (
-        <button key={k} aria-pressed={layers[k]} onClick={() => toggle(k)} className={layers[k] ? "btn !px-4" : "btn-outline !px-4"}>
+        <button key={k} aria-pressed={layers[k]} onClick={() => toggle(k)} className="chip">
           {label}
         </button>
       ))}
-      <button className="btn-outline !px-4" onClick={() => set({ translit: script === "lat" ? "cyr" : "lat" })} aria-label="Алфавит транслитерации">
+      <button className="chip" onClick={() => set({ translit: script === "lat" ? "cyr" : "lat" })} aria-label="Алфавит транслитерации">
         {script === "lat" ? "Lat → Кир" : "Кир → Lat"}
       </button>
     </div>

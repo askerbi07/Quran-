@@ -29,10 +29,10 @@ export default function Tafsir({ surah, ayah, initial, defaultOpen = false }: { 
   const group = initial ?? data?.find((g) => ayah >= g.from && ayah <= g.to);
 
   return (
-    <div className="layer-tafsir border-t border-gold/25 pt-3">
-      <button className="flex min-h-11 w-full items-center justify-between text-left text-sm font-semibold text-emerald-text" aria-expanded={open} onClick={() => setOpen(!open)}>
+    <div className="layer-tafsir border-t border-line pt-2">
+      <button className="flex min-h-11 w-full items-center justify-between text-left text-sm font-extrabold text-emerald-text" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span>Толкование ас-Саади</span>
-        <span aria-hidden>{open ? "−" : "+"}</span>
+        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-tint text-lg">{open ? "−" : "+"}</span>
       </button>
       {open && (
         <div className="muted fade-in space-y-3 leading-relaxed" style={{ fontSize: "var(--text-size)" }}>

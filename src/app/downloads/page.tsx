@@ -11,7 +11,7 @@ export default async function Page() {
   for (const p of pages) juzPages[p.juz - 1].push(p.p);
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-extrabold">Офлайн и архивы</h1>
+      <h1 className="page-title">Офлайн и архивы</h1>
       <Downloads juzPages={juzPages} surahs={surahs} />
     </div>
   );

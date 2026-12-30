@@ -66,8 +66,10 @@ export default function AudioHub({ surahs }: { surahs: Surah[] }) {
       <ul className="grid gap-2 sm:grid-cols-2">
         {surahs.map((s) => (
           <li key={s.n}>
-            <button className={`card flex w-full items-center gap-3 !p-3 text-left ${current === s.n ? "ayah-active" : ""}`} onClick={() => usePlayer.getState().playSurah(s.n, s.ayahs)}>
-              <Icon name="play" className="size-4 text-emerald-text" />
+            <button className={`card flex min-h-14 w-full items-center gap-3 !px-4 !py-3 text-left ${current === s.n ? "ayah-active" : ""}`} onClick={() => usePlayer.getState().playSurah(s.n, s.ayahs)}>
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-tint text-emerald-text">
+                <Icon name="play" className="size-4" />
+              </span>
               <span className="flex-1 text-sm font-semibold">
                 {s.n}. {s.ru}
               </span>

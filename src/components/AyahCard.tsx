@@ -42,19 +42,19 @@ function AyahCard({ surah, total, data, tafsir, single }: Props) {
       aria-current={active ? "true" : undefined}
       className={`card ayah-card scroll-mt-24 space-y-4 ${active ? "ayah-active" : ""}`}
     >
-      <header className="flex items-center justify-between gap-2">
+      <header className="flex flex-wrap items-center justify-between gap-2">
         <Link href={`/${key}`} className="badge" aria-label={`Аят ${key}`}>
           {key}
         </Link>
-        <div className="flex items-center">
-          <Link href={`/page/${data.page}`} className="muted mr-2 text-xs hover:underline">
+        <div className="ml-auto flex items-center gap-1">
+          <Link href={`/page/${data.page}`} className="muted mr-1 inline-flex min-h-11 items-center text-xs hover:underline">
             стр. {data.page} · джуз {data.juz}
           </Link>
-          <button className="btn-icon layer-audio" onClick={onPlay} aria-label={playing ? `Пауза, аят ${key}` : `Слушать аят ${key}`}>
+          <button className="btn-icon layer-audio border border-line" onClick={onPlay} aria-label={playing ? `Пауза, аят ${key}` : `Слушать аят ${key}`}>
             <Icon name={playing ? "pause" : "play"} />
           </button>
           <button
-            className={`btn-icon ${bookmarked ? "text-gold-strong" : "opacity-40"}`}
+            className={`btn-icon border border-line ${bookmarked ? "!text-gold-strong bg-tint" : "opacity-60"}`}
             onClick={() => toggleBookmark(key)}
             aria-pressed={bookmarked}
             aria-label={`Закладка на аят ${key}`}
@@ -64,11 +64,15 @@ function AyahCard({ surah, total, data, tafsir, single }: Props) {
         </div>
       </header>
 
+      <div className="rule" aria-hidden>
+        ۞
+      </div>
+
       <ArabicAyah words={data.w} surah={surah} ayah={data.n} />
 
       {present.length > 0 && (
         <div className="layer-tajweed text-xs">
-          <button className="muted underline-offset-2 hover:underline" aria-expanded={rules} onClick={() => setRules(!rules)}>
+          <button className="muted min-h-11 underline underline-offset-4" aria-expanded={rules} onClick={() => setRules(!rules)}>
             Правила в этом аяте ({present.length})
           </button>
           {rules && (
@@ -84,14 +88,20 @@ function AyahCard({ surah, total, data, tafsir, single }: Props) {
         </div>
       )}
 
-      <p className="layer-translit translit-lat italic leading-relaxed text-emerald-text" lang="ar-Latn">
-        {data.lat}
-      </p>
-      <p className="layer-translit translit-cyr italic leading-relaxed text-emerald-text">{data.cyr}</p>
+      <section className="layer-translit border-t border-line pt-4">
+        <h3 className="section-title">Транслитерация</h3>
+        <p className="translit-lat italic leading-relaxed text-emerald-text" lang="ar-Latn">
+          {data.lat}
+        </p>
+        <p className="translit-cyr italic leading-relaxed text-emerald-text">{data.cyr}</p>
+      </section>
 
-      <p className="layer-translation font-bold leading-relaxed" style={{ fontSize: "var(--text-size)" }}>
-        <FootnoteText text={data.tr} notes={data.fn} />
-      </p>
+      <section className="layer-translation border-t border-line pt-4">
+        <h3 className="section-title">Перевод</h3>
+        <p className="leading-relaxed" style={{ fontSize: "var(--text-size)" }}>
+          <FootnoteText text={data.tr} notes={data.fn} />
+        </p>
+      </section>
 
       <Tafsir surah={surah} ayah={data.n} initial={tafsir} defaultOpen={single} />
     </article>

@@ -21,8 +21,8 @@ export default function SearchBar({ initial = "" }: { initial?: string }) {
         router.push(ref ? `/${ref.surah}${ref.ayah ? `:${ref.ayah}` : ""}` : `/search?q=${encodeURIComponent(q)}`);
       }}
     >
-      <input key={initial} name="q" type="search" defaultValue={initial} className="field min-w-0 flex-1" placeholder="2:255, «милосердный», الرحمن…" aria-label="Поиск по Корану или переход к аяту" />
-      <button className="btn" aria-label="Найти">
+      <input key={initial} name="q" type="search" defaultValue={initial} className="field min-w-0 flex-1 !rounded-full" placeholder="2:255 или слово…" aria-label="Поиск по Корану или переход к аяту" />
+      <button className="btn !w-12 shrink-0 !px-0" aria-label="Найти">
         <Icon name="search" />
       </button>
     </form>

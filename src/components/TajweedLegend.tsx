@@ -21,7 +21,7 @@ export default function TajweedLegend({ interactive = false }: { interactive?: b
         return (
           <li key={r.id}>
             {interactive ? (
-              <button className={`flex min-h-11 w-full items-start gap-3 rounded-lg p-1.5 hover:bg-gold/10 ${off ? "opacity-50" : ""}`} aria-pressed={!off} onClick={() => toggle(r.id)}>
+              <button className={`flex min-h-11 w-full items-start gap-3 rounded-xl p-1.5 hover:bg-tint ${off ? "opacity-50" : ""}`} aria-pressed={!off} onClick={() => toggle(r.id)}>
                 {body}
               </button>
             ) : (
@@ -70,7 +70,7 @@ export function TajweedPoster() {
         <ul className="grid gap-2 sm:grid-cols-2">
           {WAQF_SIGNS.map((w) => (
             <li key={w.sign} className="flex items-center gap-3 text-sm">
-              <span lang="ar" dir="rtl" className="arabic-ui grid size-10 shrink-0 place-items-center rounded-full border border-gold/60 text-lg">
+              <span lang="ar" dir="rtl" className="arabic-ui grid size-10 shrink-0 place-items-center rounded-full bg-tint text-lg text-emerald-text">
                 {w.sign}
               </span>
               {w.text}
@@ -104,7 +104,7 @@ export function TajweedPoster() {
 
 export function TajweedBanner() {
   return (
-    <p className="rounded-2xl bg-emerald px-4 py-3 text-center font-semibold text-white ring-2 ring-gold ring-offset-2 ring-offset-transparent">
+    <p className="banner">
       Читайте Коран, обращая внимание на правила произношения
     </p>
   );

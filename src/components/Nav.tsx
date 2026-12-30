@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BASE } from "@/lib/base";
+import { useSettings } from "@/store/settings";
+import { applyTheme } from "@/lib/theme";
 import { Icon } from "./Icon";
 
 const LINKS = [
@@ -15,27 +17,39 @@ const LINKS = [
 
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace(/\/1$/, "")));
 
+function ThemeToggle() {
+  const toggle = () => {
+    const theme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+    applyTheme(theme);
+    useSettings.getState().set({ theme });
+  };
+  return (
+    <button type="button" className="btn-icon border border-line bg-surface" onClick={toggle} aria-label="Переключить тему" title="Переключить тему">
+      <Icon name="moon" className="theme-icon-moon size-5" />
+      <Icon name="sun" className="theme-icon-sun size-5" />
+    </button>
+  );
+}
+
 export function Header() {
   const path = usePathname();
   return (
-    <header className="glass sticky top-0 z-30 !border-x-0 !border-t-0">
-      <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-2">
-        <Link href="/" className="flex items-center gap-[10px] font-extrabold">
-          <img src={`${BASE}/patterns/logo-emblem.png`} alt="Коран" className="logo-emblem" />
-          <span className="logo-text">Коран</span>
+    <header className="site-header sticky top-0 z-30">
+      <div className="mx-auto flex max-w-[70rem] items-center gap-3 px-4 py-2.5">
+        <Link href="/" className="brand">
+          <img src={`${BASE}/patterns/logo-emblem.png`} alt="" width={40} height={40} className="size-10 object-contain" />
+          <span>Коран</span>
         </Link>
-        <nav className="ml-auto hidden md:flex" aria-label="Основная навигация">
+        <nav className="ml-auto hidden gap-1 md:flex" aria-label="Основная навигация">
           {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={isActive(path, l.href) ? "page" : undefined}
-              className={`rounded-full px-3 py-2 text-sm font-semibold hover:bg-gold/15 ${isActive(path, l.href) ? "bg-gold/20 text-emerald-text" : ""}`}
-            >
+            <Link key={l.href} href={l.href} aria-current={isActive(path, l.href) ? "page" : undefined} className="nav-link">
               {l.label}
             </Link>
           ))}
         </nav>
+        <div className="ml-auto md:ml-1">
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
@@ -44,15 +58,12 @@ export function Header() {
 export function BottomNav() {
   const path = usePathname();
   return (
-    <nav className="glass fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-5 !border-x-0 !border-b-0 md:hidden" aria-label="Нижняя навигация">
+    <nav className="bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 md:hidden" aria-label="Нижняя навигация">
       {LINKS.map((l) => (
-        <Link
-          key={l.href}
-          href={l.href}
-          aria-current={isActive(path, l.href) ? "page" : undefined}
-          className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${isActive(path, l.href) ? "text-emerald-text" : "muted"}`}
-        >
-          <Icon name={l.icon} />
+        <Link key={l.href} href={l.href} aria-current={isActive(path, l.href) ? "page" : undefined} className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
+          <span>
+            <Icon name={l.icon} />
+          </span>
           {l.label}
         </Link>
       ))}

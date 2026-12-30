@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { RECITERS } from "@/lib/reciters";
-import { useSettings, type ArabicFont } from "@/store/settings";
+import { useSettings, type ArabicFont, type Theme } from "@/store/settings";
 import ArabicAyah from "./ArabicAyah";
 import { LayerToggles } from "./SurahToolbar";
 import type { Run } from "@/types/quran";
@@ -13,7 +13,7 @@ function Choice<T extends string>({ label, value, options, onChange }: { label: 
       <legend className="mb-2 font-semibold">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map(([v, text]) => (
-          <button key={v} type="button" aria-pressed={value === v} className={value === v ? "btn" : "btn-outline"} onClick={() => onChange(v)}>
+          <button key={v} type="button" aria-pressed={value === v} className="chip" onClick={() => onChange(v)}>
             {text}
           </button>
         ))}
@@ -26,6 +26,10 @@ export default function SettingsPanel({ sample }: { sample: Run[][] }) {
   const s = useSettings();
   return (
     <div className="space-y-6">
+      <section className="card">
+        <Choice<Theme> label="Тема оформления" value={s.theme} onChange={(theme) => s.set({ theme })} options={[["light", "Светлая"], ["dark", "Тёмная"], ["system", "Как в системе"]]} />
+      </section>
+
       <section className="card space-y-3">
         <h2 className="font-semibold">Слои аята</h2>
         <LayerToggles />

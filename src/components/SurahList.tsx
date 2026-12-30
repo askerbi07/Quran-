@@ -21,21 +21,21 @@ export default function SurahList({ surahs, hrefBase = "" }: { surahs: Surah[]; 
   const list = q ? surahs.filter((s) => `${s.n} ${s.ru} ${s.meaning} ${s.ar}`.toLowerCase().includes(q)) : surahs;
   return (
     <section aria-label="Список сур" className="space-y-3">
-      <input className="field w-full" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Фильтр сур: название или номер" aria-label="Фильтр сур" />
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <input className="field w-full !rounded-full" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Фильтр сур: название или номер" aria-label="Фильтр сур" />
+      <ul className="grid gap-3 sm:grid-cols-2">
         {list.map((s) => (
-          <li key={s.n}>
-            <Link href={`${hrefBase}/${s.n}`} prefetch={false} className="card flex items-center gap-3 !p-3 transition hover:-translate-y-0.5 hover:border-gold">
-              <span className="grid size-10 shrink-0 rotate-45 place-items-center rounded-lg border border-gold">
-                <span className="-rotate-45 text-sm font-bold">{s.n}</span>
+          <li key={s.n} className="min-w-0">
+            <Link href={`${hrefBase}/${s.n}`} prefetch={false} className="card flex h-full items-center gap-3 !px-4 !py-3.5">
+              <span className="seal">
+                <span>{s.n}</span>
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-bold">{s.ru}</span>
-                <span className="muted block truncate text-xs">
+                <span className="block truncate font-serif text-[1.05rem] font-semibold">{s.ru}</span>
+                <span className="muted line-clamp-2 text-xs leading-relaxed">
                   {s.meaning} · {s.ayahs} аят. · {s.type === "meccan" ? "мекканская" : "мединская"} · стр. {s.page}
                 </span>
               </span>
-              <span lang="ar" dir="rtl" className="arabic-ui text-xl text-emerald-text">
+              <span lang="ar" dir="rtl" className="arabic-title shrink-0 text-xl text-emerald-text">
                 {s.ar}
               </span>
             </Link>

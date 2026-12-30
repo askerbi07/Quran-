@@ -76,12 +76,12 @@ export default async function ReaderPage({ params }: Props) {
 
   return (
     <div className="space-y-5">
-      <header className="card text-center">
+      <header className="pt-2 text-center">
         <p className="ornament">۞</p>
-        <p lang="ar" dir="rtl" className="arabic-ui text-4xl text-emerald-text">
+        <p lang="ar" dir="rtl" className="arabic-title mt-1 text-4xl text-emerald-text">
           سورة {surah.ar}
         </p>
-        <h1 className="mt-1 text-xl font-extrabold">
+        <h1 className="page-title mt-1">
           {surah.n}. {surah.ru}
           {ayah ? `, аят ${ayah}` : ""}
         </h1>
@@ -90,18 +90,20 @@ export default async function ReaderPage({ params }: Props) {
         </p>
         {ayah && (
           <p className="mt-2">
-            <Link className="text-sm font-semibold text-emerald-text underline" href={`/${surah.n}`}>
+            <Link className="text-link text-sm font-bold text-emerald-text" href={`/${surah.n}`}>
               Вся сура
             </Link>
           </p>
         )}
       </header>
 
-      <SearchBar />
-      <SurahToolbar surah={surah.n} total={surah.ayahs} page={list[0].page} />
+      <div className="card space-y-4">
+        <SearchBar />
+        <SurahToolbar surah={surah.n} total={surah.ayahs} page={list[0].page} />
+      </div>
 
       {!ayah && surah.basmala && (
-        <p lang="ar" dir="rtl" className="arabic !text-center text-emerald-text">
+        <p lang="ar" dir="rtl" className="arabic !text-center text-gold-strong">
           بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ
         </p>
       )}

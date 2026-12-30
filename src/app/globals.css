@@ -1,746 +1,734 @@
- @import "tailwindcss";
- 
- @theme inline {
+@import "tailwindcss";
+
+@theme inline {
   --color-emerald: var(--emerald);
   --color-gold: var(--gold);
-   --color-gold-strong: var(--gold-strong);
-   --color-emerald-text: var(--emerald-text);
-   --color-bg: var(--bg);
-   --color-surface: var(--surface);
-   --color-ink: var(--ink);
-   --font-sans: var(--font-manrope), system-ui, sans-serif;
- }
- 
- :root {
-  --bg: #f7f2e7;
-  --surface: #fffdf8;
-  --paper: #fbf6ea;
-  --ink: #22303f;
-  --muted: #6b6353;
-  --emerald-text: #0f5875;
-  --gold-strong: #8a5f2e;
-  --glass: rgba(255, 251, 243, 0.93);
-  --header-veil: rgb(244 236 217 / 0.89);
-  /* палитра v2: кобальт + бирюза + золото (токены сохранены для утилит bg-emerald/text-gold) */
-  --emerald: #14567f;
-  --turquoise: #178a7e;
-  --gold: #d4a574;
-  --on-accent: #f7ecd7;
-  --on-gold: #2b1c0a;
-  /* исламский орнамент: гирих, арабески, розетки-шамсе */
-  --orn-gold: #a97a44;
-  --orn-gold-bright: #c9975a;
-  --orn-emerald: #14567f;
-  --orn-frame-border: #b8864f;
-  --orn-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Crect width='18' height='18' fill='%2314567f'/%3E%3Cpath d='M9 1.5 L16.5 9 L9 16.5 L1.5 9 Z' fill='none' stroke='%23d4a574' stroke-width='1.2'/%3E%3Ccircle cx='9' cy='9' r='1.8' fill='%23d4a574'/%3E%3C/svg%3E");
-  /* орнаментальные паттерны public/patterns (AVIF → WebP) */
-  /* цветной тайл — только как насыщенная архитектурная панель: шапка, футер, hero, боковые поля */
-  --tile-img: image-set(url("/Quran-/patterns/light-tile.avif") type("image/avif"), url("/Quran-/patterns/light-tile.webp") type("image/webp"));
-  --tile-size: 420px auto;
-  /* основной фон: пергамент/слоновая кость + бумажная фактура feTurbulence + монохромный орнамент по краям */
-  --page-bg: linear-gradient(180deg, #f5eedf, #e9dfc9);
-  --page-glow: radial-gradient(1000px 560px at 50% -140px, rgb(255 251 240 / 0.85), transparent 70%);
-  --page-vignette: radial-gradient(130% 100% at 50% 38%, transparent 56%, rgb(122 92 46 / var(--bg-vignette-opacity)) 100%);
-  --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  /* bw-орнамент на общем фоне: перекраска mask-image + background-color, затухание к центру */
-  --bw-tint: #b8965a;
-  --bw-blend: multiply;
-  /* зафиксированные значения слоёв (подобраны пользователем); правятся плавающей панелью BgControls */
-  --bg-pattern-opacity: 0.39;
-  --bg-pattern-center-opacity: 0.3;
-  --bg-noise-opacity: 0.1;
-  --bg-vignette-opacity: 0.5;
-  --header-pattern-opacity: 0.24;
-  --header-tile-opacity: 1;
-  /* новая панель v2 ярче старой — скрим чуть мягче, чтобы центральная композиция читалась */
-  --hero-overlay-opacity: 0.7;
-  --card-opacity: 0.94;
-  --corner-img: image-set(url("/Quran-/patterns/light-corner.avif?v=2") type("image/avif"), url("/Quran-/patterns/light-corner.webp?v=2") type("image/webp"));
-  --bw-img: image-set(url("/Quran-/patterns/bw-mask.avif") type("image/avif"), url("/Quran-/patterns/bw-mask.webp") type("image/webp"));
-  --panel-img: image-set(url("/Quran-/patterns/light-panel.avif") type("image/avif"), url("/Quran-/patterns/light-panel.webp") type("image/webp"));
-  /* бархатная подложка под текстом hero: плотный центр, тайл-панель читается по краям */
-  --hero-scrim: radial-gradient(115% 135% at 50% 44%, rgb(243 235 220 / calc(0.94 * var(--hero-overlay-opacity))) 32%, rgb(243 235 220 / calc(0.74 * var(--hero-overlay-opacity))) 70%, rgb(243 235 220 / calc(0.55 * var(--hero-overlay-opacity))) 100%);
-   --orn-corners: url("/Quran-/ornaments/corner-tl.svg") left top / 26px no-repeat, url("/Quran-/ornaments/corner-tr.svg") right top / 26px no-repeat, url("/Quran-/ornaments/corner-bl.svg") left bottom / 26px no-repeat, url("/Quran-/ornaments/corner-br.svg") right bottom / 26px no-repeat;  --arabic-size: 34px;
+  --color-gold-strong: var(--gold-strong);
+  --color-emerald-text: var(--emerald-text);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, serif;
+}
+
+/* ───────── Токены: светлая тема (основная, стиль azkar) ───────── */
+:root {
+  --bg: #f5f2e8;
+  --surface: #fffef9;
+  --paper: #fffef9;
+  --ink: #213e33;
+  --muted: #5b6e66;
+  --emerald: #4e7d5f; /* акцент (имя токена сохранено для утилит bg-emerald) */
+  --emerald-text: #3b624a; /* «deep»: текстовый акцент */
+  --gold: #c2955c; /* только декор и рамки */
+  --gold-strong: #85602f; /* золото для текста (контраст ≥ 4.5:1) */
+  --on-accent: #ffffff;
+  --line: #e6e3d8;
+  --tint: #edf3eb;
+  --glow: rgb(194 149 92 / 0.13);
+  --veil: rgb(245 242 232 / 0.9);
+
+  /* радиусы */
+  --radius-card: 24px;
+  --radius-inner: 18px;
+  --radius-field: 16px;
+  --radius-pill: 999px;
+
+  /* тени */
+  --card-shadow: 0 6px 24px #403a2010, 0 2px 5px #403a2005;
+  --card-shadow-hover: 0 10px 32px #403a201c, 0 2px 6px #403a200a;
+  --btn-shadow: 0 3px 8px #1d382514;
+  --float-shadow: 0 10px 40px #121c1929;
+
+  --arabic-size: 34px;
   --text-size: 17px;
-  /* радиус и материальные тени карточек/панелей */
-  --radius-lg: 24px;
-  --card-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.35);
-  --card-shadow-hover: 0 18px 36px -14px rgb(0 0 0 / 0.42), 0 0 22px -6px color-mix(in srgb, var(--gold) 45%, transparent);
-   --arabic-font: var(--font-kfgqpc), var(--font-amiri), serif;
-   /* таджвид — по таблице ТЗ */
-   --tj-m6: #7a0c2e;
-   --tj-m45: #e0142d;
-   --tj-m246: #e8690b;
-   --tj-m2: #8b5a2b;
-   --tj-gh: #17854a;
-   --tj-sl: #9b999a;
-   --tj-qq: #1d3a8a;
-   --tj-tf: #0b93d6;
-   color-scheme: light;
- }
- :root[data-palette="print"] {
-   --tj-m6: #9a1040;
-   --tj-m45: #ff1f3a;
-   --tj-m246: #ff7a1a;
-   --tj-m2: #b8860b;
-   --tj-gh: #3f8a55;
-   --tj-sl: #a5a3a4;
-   --tj-qq: #0b93d6;
-   --tj-tf: #264f86;
- }
- :root.dark {
+  --arabic-font: var(--font-kfgqpc), var(--font-amiri-quran), serif;
+
+  /* таджвид — по таблице ТЗ */
+  --tj-m6: #7a0c2e;
+  --tj-m45: #e0142d;
+  --tj-m246: #e8690b;
+  --tj-m2: #8b5a2b;
+  --tj-gh: #17854a;
+  --tj-sl: #9b999a;
+  --tj-qq: #1d3a8a;
+  --tj-tf: #0b93d6;
+  color-scheme: light;
+}
+:root[data-palette="print"] {
+  --tj-m6: #9a1040;
+  --tj-m45: #ff1f3a;
+  --tj-m246: #ff7a1a;
+  --tj-m2: #b8860b;
+  --tj-gh: #3f8a55;
+  --tj-sl: #a5a3a4;
+  --tj-qq: #0b93d6;
+  --tj-tf: #264f86;
+}
+
+/* ───────── Токены: тёмная тема (дополнительная, сине-золотая) ─────────
+   .mushaf-frame использует те же цвета в обеих темах: панель мусхафа всегда тёмная. */
+:root.dark,
+.mushaf-frame {
   --bg: #0b1626;
   --surface: #12203a;
   --paper: #0f1c33;
   --ink: #e6ecf5;
   --muted: #9db0c9;
+  --emerald: #2b73a1;
   --emerald-text: #a9c7e6;
-  --gold-strong: #d9b877;
-  --glass: rgba(15, 27, 48, 0.93);
-  --header-veil: rgb(7 14 28 / 0.9);
-  /* ночная палитра: глубокий лазурит + серебряно-голубой + античное золото */
-  --emerald: #2f7cad;
-  --turquoise: #35a99a;
   --gold: #d9b877;
-  --orn-gold: #d9b877;
-  --orn-gold-bright: #e8cd96;
-  --orn-emerald: #2e6c94;
-  --orn-frame-border: #d9b877;
-  --orn-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Crect width='18' height='18' fill='%2312203a'/%3E%3Cpath d='M9 1.5 L16.5 9 L9 16.5 L1.5 9 Z' fill='none' stroke='%23d9b877' stroke-width='1.2'/%3E%3Ccircle cx='9' cy='9' r='1.8' fill='%23d9b877'/%3E%3C/svg%3E");
-  --tile-img: image-set(url("/Quran-/patterns/dark-tile.avif") type("image/avif"), url("/Quran-/patterns/dark-tile.webp") type("image/webp"));
-  --tile-size: 480px auto;
-  /* ночной фон: глубокий бархатный индиго/полуночь + мягкий свет сверху + тонкий шум */
-  --page-bg: linear-gradient(180deg, #050c18, #0a172c);
-  --page-glow: radial-gradient(1000px 560px at 50% -140px, rgb(64 128 176 / 0.16), transparent 70%);
-  --page-vignette: radial-gradient(130% 100% at 50% 38%, transparent 55%, rgb(2 6 16 / var(--bg-vignette-opacity)) 100%);
-  --bw-tint: #a88b52;
-  /* зафиксированные значения слоёв (подобраны пользователем); панель BgControls скрыта флагом ENABLE_BG_CONTROLS */
-  --bg-pattern-opacity: 0.6;
-  --bg-pattern-center-opacity: 0.5;
-  --bg-noise-opacity: 0.2;
-  --bg-vignette-opacity: 0.8;
-  --header-pattern-opacity: 0.5;
-  --header-tile-opacity: 1;
-  /* новая панель v2 ярче старой — скрим чуть мягче, чтобы центральная композиция читалась */
-  --hero-overlay-opacity: 0.68;
-  --card-opacity: 0.94;
-  /* overlay на тёмном фоне гасит узор почти в ноль — screen даёт золотое тиснение на бархате */
-  --bw-blend: screen;
-  --corner-img: image-set(url("/Quran-/patterns/dark-corner.avif?v=2") type("image/avif"), url("/Quran-/patterns/dark-corner.webp?v=2") type("image/webp"));
-  --panel-img: image-set(url("/Quran-/patterns/dark-panel-v2.avif") type("image/avif"), url("/Quran-/patterns/dark-panel-v2.webp") type("image/webp"));
-  --hero-scrim: radial-gradient(115% 135% at 50% 44%, rgb(7 14 28 / calc(0.92 * var(--hero-overlay-opacity))) 32%, rgb(7 14 28 / calc(0.7 * var(--hero-overlay-opacity))) 70%, rgb(7 14 28 / calc(0.52 * var(--hero-overlay-opacity))) 100%);
-  --card-shadow: 0 14px 32px -12px rgb(0 0 0 / 0.65);
-  --card-shadow-hover: 0 20px 40px -12px rgb(0 0 0 / 0.72), 0 0 24px -6px color-mix(in srgb, var(--gold) 40%, transparent);
-   --tj-m6: #e0668a;
-   --tj-m45: #ff5d6c;
-   --tj-m246: #ff9c4a;
-   --tj-m2: #c99a6b;
-   --tj-gh: #4fd08a;
-   --tj-sl: #757b7a;
-   --tj-qq: #8ea2ff;
-   --tj-tf: #5cc8ff;
-   color-scheme: dark;
- }
- :root.dark[data-palette="print"] {
-   --tj-m2: #e8c15a;
-   --tj-gh: #7fcf95;
-   --tj-qq: #5cc8ff;
-   --tj-tf: #8fb4ee;
- }
- :root[data-afont="amiri"] {
-   --arabic-font: var(--font-amiri), serif;
- }
- :root[data-afont="scheherazade"] {
-   --arabic-font: var(--font-scheherazade), serif;
- }
- 
- html {
-  background-color: var(--bg);
-  /* премиальный фон: базовый градиент + радиальный свет сверху + виньетка по краям */
-  background-image: var(--page-vignette), var(--page-glow), var(--page-bg);
-  background-attachment: fixed;
-  transition: background-color 0.35s ease;
+  --gold-strong: #d9b877;
+  --on-accent: #ffffff;
+  --line: #263a5b;
+  --tint: #1a2d4b;
+  --glow: rgb(64 128 176 / 0.16);
+  --veil: rgb(11 22 38 / 0.9);
+  --card-shadow: 0 8px 28px #0006, 0 2px 6px #0003;
+  --card-shadow-hover: 0 12px 34px #0008, 0 2px 6px #0004;
+  --btn-shadow: 0 3px 10px #0005;
+  --float-shadow: 0 10px 40px #0009;
+  color-scheme: dark;
 }
-body {
-  background: transparent;
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  transition: color 0.35s ease;
+:root.dark,
+.mushaf-frame,
+.tj-dark {
+  --tj-m6: #e0668a;
+  --tj-m45: #ff5d6c;
+  --tj-m246: #ff9c4a;
+  --tj-m2: #c99a6b;
+  --tj-gh: #4fd08a;
+  --tj-sl: #757b7a;
+  --tj-qq: #8ea2ff;
+  --tj-tf: #5cc8ff;
 }
-/* бумажная фактура: SVG feTurbulence, 2–3%, multiply (в ночи — мягкий шум soft-light) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: var(--paper-noise);
-  background-size: 240px 240px;
-  opacity: var(--bg-noise-opacity);
-  mix-blend-mode: multiply;
+:root.dark[data-palette="print"],
+:root[data-palette="print"] .mushaf-frame,
+:root[data-palette="print"] .tj-dark {
+  --tj-m2: #e8c15a;
+  --tj-gh: #7fcf95;
+  --tj-qq: #5cc8ff;
+  --tj-tf: #8fb4ee;
 }
-/* деликатный орнамент общего фона: ТОЛЬКО bw-mask, перекрашенный через mask + background-color;
-   радиальная маска прячет узор в центральной колонке и проявляет его по краям */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--bw-tint);
-  opacity: var(--bg-pattern-opacity);
-  mix-blend-mode: var(--bw-blend);
-  -webkit-mask-image: radial-gradient(115% 92% at 50% 40%, rgb(0 0 0 / var(--bg-pattern-center-opacity)) 34%, black 78%), url("/Quran-/patterns/bw-mask.avif");
-  -webkit-mask-size: 100% 100%, 620px auto;
-  -webkit-mask-position: center, center;
-  -webkit-mask-repeat: no-repeat, repeat;
-  -webkit-mask-composite: source-in;
-  mask-image: radial-gradient(115% 92% at 50% 40%, rgb(0 0 0 / var(--bg-pattern-center-opacity)) 38%, black 82%), url("/Quran-/patterns/bw-mask.avif");
-  mask-size: 100% 100%, 620px auto;
-  mask-position: center, center;
-  mask-repeat: no-repeat, repeat;
-  mask-composite: intersect;
+:root[data-afont="amiri"] {
+  --arabic-font: var(--font-amiri-quran), serif;
 }
-:root.dark body::before {
-  mix-blend-mode: soft-light;
+:root[data-afont="scheherazade"] {
+  --arabic-font: var(--font-scheherazade), serif;
 }
- /* Переключатель темы: светлая — солнце, тёмная — месяц */
- .theme-icon-sun {
-   display: inline-block;
- }
- .theme-icon-moon {
-   display: none;
- }
- :root.dark .theme-icon-sun {
-   display: none;
- }
- :root.dark .theme-icon-moon {
-   display: inline-block;
- }
- :focus-visible {
-   outline: 2px solid var(--color-gold);
-   outline-offset: 2px;
- }
- 
- @layer components {  /* материальная карточка: градиент поверхности + металлический hairline + блик + слоистые тени */
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    /* отступ под фиксированные панели при прокрутке к аяту / фокусу */
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 10rem;
+  }
+  body {
+    color: var(--ink);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    /* мягкий «бумажный» свет сверху вместо орнаментального фона */
+    background: radial-gradient(ellipse 70% 420px at 50% 0, var(--glow), transparent) no-repeat;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-lora), Georgia, serif;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  input,
+  select {
+    accent-color: var(--emerald);
+  }
+  input[type="range"] {
+    min-height: 2.75rem;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Переключатель темы: в светлой показываем месяц, в тёмной — солнце */
+.theme-icon-sun {
+  display: none;
+}
+:root.dark .theme-icon-sun {
+  display: inline-block;
+}
+:root.dark .theme-icon-moon {
+  display: none;
+}
+
+@layer components {
+  /* ───── Поверхности ───── */
   .card {
-    position: relative;
-    border: 1px solid transparent;
-    border-radius: 1.25rem;
-    padding: 1.25rem;
-    background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 45%) padding-box,
-      linear-gradient(165deg, color-mix(in srgb, var(--gold) 55%, transparent), color-mix(in srgb, var(--gold) 14%, transparent) 45%, color-mix(in srgb, var(--gold) 48%, transparent)) border-box,
-      color-mix(in srgb, var(--surface) calc(var(--card-opacity) * 100%), transparent);
-    backdrop-filter: blur(8px);
-    box-shadow:
-      var(--card-shadow),
-      inset 0 1px 0 rgb(255 255 255 / 0.15);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.35s ease;
+    border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
   }
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      var(--card-shadow-hover),
-      inset 0 1px 0 rgb(255 255 255 / 0.2);
+  a.card,
+  button.card,
+  label.card {
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
   }
-  /* ромбик номера суры: Metallic-эмаль с внутренним бликом */
-  .surah-diamond {
-    display: grid;
-    place-items: center;
+  a.card:hover,
+  button.card:hover,
+  label.card:hover {
+    border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-1px);
+  }
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .popover {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-inner);
+    box-shadow: var(--float-shadow);
+  }
+
+  .player {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding-top: 0.6rem;
+    box-shadow: var(--float-shadow);
+  }
+
+  /* ───── Шапка и нижняя навигация ───── */
+  .site-header {
+    background: var(--veil);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .brand {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-lora), Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .brand-mark {
     width: 2.5rem;
     height: 2.5rem;
-    flex-shrink: 0;
-    rotate: 45deg;
-    border-radius: 0.5rem;
-    border: 1px solid color-mix(in srgb, var(--gold-strong) 65%, transparent);
-    background:
-      linear-gradient(160deg, rgb(255 255 255 / 0.28), transparent 55%),
-      linear-gradient(180deg, color-mix(in srgb, var(--gold) 88%, white 12%), color-mix(in srgb, var(--gold-strong) 80%, black 8%));
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.35),
-      0 2px 6px -2px rgb(0 0 0 / 0.4);
-  }
-  .surah-diamond > span {
-    rotate: -45deg;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--on-gold);
-  }
-  :root.dark .surah-diamond > span {
-    color: #1c1206;
-  }  /* угловые завитушки убраны с маленьких карточек (визуальный шум);
-     орнамент по углам оставлен только на крупном блоке .hero-panel */
-  .glass {
-    background: var(--glass);
-    backdrop-filter: blur(14px);
-    border: 1px solid color-mix(in srgb, var(--orn-gold) 45%, transparent);
-    transition: background-color 0.35s ease, border-color 0.35s ease;
-  }
-  header.glass {
-    /* единый ансамбль с hero: тёплая кремово-золотистая вуаль (light) / индиго hero- оттенка (dark);
-       sticky: полупрозрачный слой 0.89–0.90 + blur(9px) — узор виден, текст не теряется при прокрутке */
-    background-color: var(--header-veil);
-    backdrop-filter: blur(9px);
-    box-shadow: 0 4px 18px color-mix(in srgb, var(--emerald) 11%, transparent);
-  }
-  /* цветочная плитка light-tile/dark-tile над вуалью и под контентом;
-     вид тайла = --header-pattern-opacity * --header-tile-opacity (зафиксированные значения) */
-  header.glass::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: var(--tile-img);
-    background-size: var(--tile-size);
-    background-position: center;
-    opacity: calc(var(--header-pattern-opacity) * var(--header-tile-opacity));
-  }
-   /* цепочка из ромбов под шапкой и над нижней навигацией */
-   header.glass::after,
-   nav.glass::before {
-     content: "";
-     position: absolute;
-     left: 0;
-     right: 0;
-     height: 7px;
-     pointer-events: none;
-     background-color: var(--orn-gold);
-     opacity: 0.75;
-     -webkit-mask: url("/Quran-/ornaments/strip.svg") center / auto 7px repeat-x;
-     mask: url("/Quran-/ornaments/strip.svg") center / auto 7px repeat-x;
-   }
-   header.glass::after {
-     bottom: -1px;
-   }  nav.glass::before {
-    top: -1px;
-  }
-  /* пункты меню шапки: контрастный текст, золотой hover; активная вкладка — эмалевая пилюля */
-  .nav-link {
-    border: 1px solid transparent;
-    border-radius: 999px;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--ink);
-    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .nav-link:hover {
-    color: var(--gold-strong);
-    background-color: color-mix(in srgb, var(--gold) 16%, transparent);
-  }
-  :root.dark .nav-link:hover {
-    color: var(--orn-gold-bright);
-  }
-  /* light: изумрудно-золотистая пилюля с тёмным текстом */
-  :root:not(.dark) .nav-link[aria-current="page"] {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 45%, #fbf4e2), color-mix(in srgb, var(--gold) 32%, #e3ead9));
-    border-color: color-mix(in srgb, var(--orn-gold) 60%, transparent);
     color: var(--emerald-text);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 1px 5px color-mix(in srgb, var(--orn-gold) 35%, transparent);
   }
-  /* dark: полупрозрачное золото/индиго с золотой обводкой и светлым текстом */
-  :root.dark .nav-link[aria-current="page"] {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 26%, transparent), color-mix(in srgb, var(--orn-emerald) 40%, transparent));
-    border-color: color-mix(in srgb, var(--gold) 65%, transparent);
-    color: #f2e7c9;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 6px rgb(0 0 0 / 0.4);
+  .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    border-radius: var(--radius-pill);
+    padding: 0 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 700;
   }
-   .muted {
-     color: var(--muted);
-   }
-   .btn,
-   .btn-outline {
-     display: inline-flex;
-     min-height: 2.75rem;
-     align-items: center;
-     justify-content: center;
-     gap: 0.5rem;
-     border-radius: 999px;
-     padding: 0.5rem 1.15rem;
-     font-size: 0.9rem;
-     font-weight: 600;
-     cursor: pointer;
-   }  .btn {
-    background-color: var(--emerald);
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(0 0 0 / 0.1));
-    color: #fdf9ef;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 50%, transparent), 0 2px 10px color-mix(in srgb, var(--emerald) 28%, transparent);
-    transition: background-color 0.35s ease, box-shadow 0.2s ease;
-  }  .btn-gold {
-    /* сплошное золото + тёмный текст — максимум контраста, без прозрачности */
-    background-color: var(--gold);
-    color: var(--on-gold);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 2px 12px color-mix(in srgb, var(--gold) 40%, transparent);
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    background: var(--tint);
+    color: var(--emerald-text);
+  }
+  .bottom-nav {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 18px #403a200f;
+    padding-bottom: env(safe-area-inset-bottom);
+    height: calc(4rem + env(safe-area-inset-bottom));
+  }
+  .bottom-nav a {
+    color: var(--muted);
+  }
+  .bottom-nav a span {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 1.75rem;
+    border-radius: var(--radius-pill);
+  }
+  .bottom-nav a[aria-current="page"] {
+    color: var(--emerald-text);
+  }
+  .bottom-nav a[aria-current="page"] span {
+    background: var(--tint);
+  }
+
+  /* ───── Кнопки и поля ───── */
+  .muted {
+    color: var(--muted);
+  }
+  .btn,
+  .btn-outline {
+    display: inline-flex;
+    min-height: 2.875rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 1.35rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.18s,
+      box-shadow 0.18s,
+      transform 0.18s;
+  }
+  .btn {
+    background: var(--emerald);
+    color: var(--on-accent);
+    box-shadow: var(--btn-shadow);
+  }
+  .btn:hover {
+    background: color-mix(in srgb, var(--emerald) 82%, #000);
   }
   .btn-outline {
-    /* плотный непрозрачный фон + чёткая рамка */
-    border: 1.5px solid color-mix(in srgb, var(--orn-gold) 72%, var(--ink));
-    background-color: var(--paper);
+    background: var(--surface);
+    border-color: var(--line);
     color: var(--emerald-text);
-  }  .btn:disabled,
+  }
+  .btn-outline:hover {
+    background: var(--tint);
+  }
+  .btn:active,
+  .btn-outline:active,
+  .btn-icon:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled,
   .btn-outline:disabled {
-    opacity: 0.4;
+    opacity: 0.45;
     cursor: default;
   }
-  /* в тёмной теме притемняем изумрудную кнопку — кремовый текст проходит WCAG AA */
-  :root.dark .btn {
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(0 0 0 / 0.22));
+  .btn-icon {
+    display: inline-grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: var(--radius-pill);
+    color: var(--emerald-text);
+    cursor: pointer;
   }
-   .btn-icon {
-     display: inline-grid;
-     width: 2.75rem;
-     height: 2.75rem;
-     flex-shrink: 0;
-     place-items: center;
-     border-radius: 999px;
-     cursor: pointer;
-   }  .btn-icon:hover {
-    background-color: color-mix(in srgb, var(--gold) 18%, transparent);
+  .btn-icon:hover {
+    background: var(--tint);
   }
-  /* переключатель темы в шапке: лёгкая «медаль», чтобы иконка не сливалась с узором */
-  header .btn-icon {
-    background-color: color-mix(in srgb, var(--surface) 60%, transparent);
-    border: 1px solid color-mix(in srgb, var(--orn-gold) 40%, transparent);
+  .btn-icon-primary,
+  .btn-icon-primary:hover {
+    background: var(--emerald);
+    color: var(--on-accent);
+    box-shadow: var(--btn-shadow);
   }
-   .field {
-     min-height: 2.75rem;
-     border-radius: 0.9rem;
-     border: 1px solid color-mix(in srgb, var(--orn-gold) 60%, transparent);
-     background: var(--surface);
-     color: var(--ink);
-     padding: 0.5rem 0.9rem;
-   }
-   .field:focus {
-     border-color: var(--orn-gold-bright);
-   }  .badge {
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent);
-     padding: 0.2rem 0.75rem;
-     font-size: 0.8rem;
-     font-weight: 700;
-     color: var(--emerald-text);
-   }  .ornament {
+  .chip {
+    min-height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 0 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .chip[aria-pressed="true"] {
+    border-color: color-mix(in srgb, var(--emerald) 40%, var(--line));
+    background: var(--tint);
+    color: var(--emerald-text);
+  }
+  .chip[aria-pressed="true"]::before {
+    content: "✓ ";
+    content: "✓ " / ""; /* декоративно: состояние уже в aria-pressed */
+  }
+  /* сегментированная «капсула» как переключатель утро/вечер */
+  .segment {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 0.3rem;
+    border: 1px solid var(--line);
+    border-radius: 1.75rem;
+    background: var(--surface);
+    box-shadow: 0 4px 16px #503f2112;
+  }
+  .segment .btn-outline {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+  .segment .btn-outline:hover {
+    background: var(--tint);
+  }
+  .field {
+    min-height: 2.875rem;
+    border-radius: var(--radius-field);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0.55rem 1rem;
+    /* 16px: iOS не масштабирует страницу при фокусе */
+    font-size: 1rem;
+  }
+  .field::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+  .field:focus {
+    border-color: var(--emerald);
+  }
+  .badge {
+    display: inline-flex;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    background: var(--tint);
+    padding: 0 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--emerald-text);
+  }
+  .text-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ───── Типографика и разделители ───── */
+  .page-title {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-align: center;
+  }
+  /* линия — ромб — линия */
+  .ornament {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.75rem;
-    color: color-mix(in srgb, var(--orn-gold) 75%, var(--muted));
+    color: var(--gold-strong);
   }
-  /* линии-разделители — плетёная цепочка из ромбов, сдержанная */
   .ornament::before,
   .ornament::after {
     content: "";
-    height: 8px;
+    height: 1px;
     flex: 1;
-    background-color: var(--orn-gold);
-    opacity: 0.5;
-    -webkit-mask: url("/Quran-/ornaments/chain.svg") center / auto 8px repeat-x;
-    mask: url("/Quran-/ornaments/chain.svg") center / auto 8px repeat-x;
+    max-width: 9rem;
+    background: linear-gradient(90deg, transparent, var(--gold));
   }
-  /* золотой градиентный текст: заголовки hero и бисмилля */
-  .gold-text {
-    background-image: linear-gradient(115deg, color-mix(in srgb, var(--gold-strong) 88%, black 6%), var(--orn-gold-bright) 48%, var(--gold-strong) 85%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: 0 1px 0 rgb(255 255 255 / 0.12);
+  .ornament::after {
+    transform: rotate(180deg);
   }
-  :root.dark .gold-text {
-    text-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--gold);
+    font-size: 1.25rem;
+    line-height: 1;
   }
-   .poster-title {
-     display: flex;
-     align-items: center;
-     gap: 0.6rem;
-     margin-bottom: 0.75rem;
-     font-weight: 700;
-   }
-   .poster-title span {
-     display: inline-grid;
-     width: 2.2rem;
-     height: 2.2rem;
-     place-items: center;    border-radius: 999px;
-    background: var(--emerald);
-    color: var(--on-accent);
+  .rule::before,
+  .rule::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: color-mix(in srgb, var(--gold) 31%, transparent);
+  }
+  .section-title {
+    margin-bottom: 0.35rem;
     font-size: 0.8rem;
-   }
- 
-   .arabic {
-     font-family: var(--arabic-font);
-     font-size: var(--arabic-size);
-     line-height: 2.25;
-     text-align: right;
-     font-feature-settings: "kern", "liga", "calt";
-   }
-   .arabic-ui {
-     font-family: var(--arabic-font);
-   }
-   .arabic-label {
-     font-family: var(--font-amiri), serif;
-   }
-   .word {
-     border-radius: 0.4rem;
-     transition: background-color 0.15s;
-   }  .word-active {
-    background: color-mix(in srgb, var(--gold) 40%, transparent);
+    font-weight: 800;
+    color: var(--emerald-text);
   }
-   .ayah-end {
-     display: inline-grid;
-     place-items: center;
-     min-width: 1.5em;
-     height: 1.5em;    border: 1.5px solid var(--gold);
+  .poster-title {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.85rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .poster-title span {
+    display: inline-grid;
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: var(--radius-pill);
+    background: var(--tint);
+    color: var(--emerald-text);
+    font-family: var(--font-manrope), sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .banner {
+    border-radius: var(--radius-inner);
+    background: var(--tint);
+    color: var(--emerald-text);
+    padding: 0.9rem 1.25rem;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  /* ───── Главная ───── */
+  .hero {
+    padding: 1.25rem 0 0.75rem;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 7vw, 3.6rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  /* восьмиконечная «печать» с номером суры */
+  .seal {
+    position: relative;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    place-items: center;
+    isolation: isolate;
+  }
+  .seal::before,
+  .seal::after {
+    content: "";
+    position: absolute;
+    inset: 0.4rem;
+    z-index: -1;
+    border: 1px solid var(--gold);
+    border-radius: 0.3rem;
+  }
+  .seal::after {
+    rotate: 45deg;
+  }
+  .seal > span {
+    font-family: var(--font-lora), Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold-strong);
+  }
+
+  /* ───── Арабский текст ───── */
+  .arabic {
+    font-family: var(--arabic-font);
+    font-size: var(--arabic-size);
+    line-height: 2.25;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+  .arabic-ui {
+    font-family: var(--arabic-font);
+  }
+  .arabic-label {
+    font-family: var(--font-amiri), serif;
+  }
+  .arabic-title {
+    font-family: var(--font-amiri), serif;
+    line-height: 1.7;
+  }
+  .ayah-card .arabic {
+    text-align: center;
+  }
+  .word {
+    border-radius: 0.4rem;
+    transition: background-color 0.15s;
+  }
+  .word-active {
+    background: color-mix(in srgb, var(--gold) 35%, transparent);
+  }
+  .ayah-end {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5em;
+    height: 1.5em;
+    border: 1.5px solid var(--gold);
     border-radius: 999px;
     font-size: 0.6em;
-     line-height: 1;
-     color: var(--gold-strong);
-     vertical-align: middle;
-   }
-   .ayah-card {
-     content-visibility: auto;
-     contain-intrinsic-size: auto 420px;
-   }  .ayah-active {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 45%, transparent);
+    line-height: 1;
+    color: var(--gold-strong);
+    vertical-align: middle;
   }
- 
-   .mushaf-frame {
-     border: 3px double var(--orn-frame-border);
-     border-radius: 0.6rem;
-     padding: 6px;    background: var(--orn-frame) center / 18px 18px repeat;
-    box-shadow: 0 18px 50px color-mix(in srgb, var(--emerald) 18%, transparent);
+  .ayah-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+  }
+  .ayah-active,
+  a.ayah-active.card,
+  button.ayah-active.card,
+  label.ayah-active.card {
+    border-color: var(--emerald);
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--emerald) 22%, transparent),
+      var(--card-shadow);
+  }
+  /* сноска: мелкая цифра, но крупная область нажатия */
+  .footnote-ref {
+    position: relative;
+  }
+  .footnote-ref::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    translate: -50% -50%;
+  }
+
+  /* ───── Мусхаф: тёмная панель в обеих темах ───── */
+  .mushaf-frame {
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+    border-radius: var(--radius-card);
+    padding: 0.5rem;
+    box-shadow: var(--float-shadow);
   }
   .mushaf-inner {
     background: var(--paper);
-    border: 1px solid var(--orn-frame-border);
-     outline: 3px solid var(--paper);
-     border-radius: 0.3rem;
-     padding: 0.6rem 0.5rem;
-   }
-   .mushaf-head {
-     display: flex;
-     justify-content: space-between;
-     border-bottom: 1px solid color-mix(in srgb, var(--orn-frame-border) 60%, transparent);
-     padding: 0 0.25rem 0.35rem;
-     margin-bottom: 0.5rem;
-     font-family: var(--arabic-font);
-     color: var(--gold-strong);
-   }
-   .page-medallion {
-     display: flex;
-     flex-direction: column;
-     align-items: center;
-     justify-content: center;
-     width: 3.4rem;    height: 3.4rem;
-    border: 3px double var(--orn-frame-border);
-     border-radius: 999px;
-     line-height: 1.1;
-     font-weight: 700;
-   }
-   .page-medallion small {
-     font-size: 0.65rem;
-     color: var(--muted);
-   }  /* Логотип: эмблема — ступенчатая восьмиугольная звезда из орнамента dark-corner */
-  .logo-emblem {
-    display: block;
-    height: 2.5rem; /* 40px desktop */
-    width: auto;
-    flex-shrink: 0;
-    object-fit: contain;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    border-radius: var(--radius-inner);
+    padding: 0.75rem 0.5rem;
   }
-  /* в светлой теме — лёгкое золотистое свечение (только light, без рамок/кругов) */
-  :root:not(.dark) .logo-emblem {
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35))
-      drop-shadow(0 0 4px rgba(198, 161, 91, 0.4));
+  .mushaf-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+    padding: 0 0.5rem 0.35rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--arabic-font);
+    color: var(--gold-strong);
   }
-  @media (max-width: 640px) {
-    .logo-emblem {
-      height: 2.25rem; /* 36px mobile */
-    }
+  .page-medallion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border: 3px double var(--gold);
+    border-radius: 999px;
+    line-height: 1.1;
+    font-weight: 700;
   }
-  /* слово «Коран»: тёмно-синий/изумрудный в light, золотистый в dark */
-  .logo-text {
-    color: var(--emerald-text);
+  .page-medallion small {
+    font-size: 0.65rem;
+    color: var(--muted);
   }
-  :root.dark .logo-text {
-    color: var(--orn-gold-bright);
-  }  /* Шапка главная: насыщенная панель-орнамент + виньетка-скрим + двойная золотая рамка + блик */
-  .hero-panel {
-    /* единый радиус скругления: контейнер, рамка и обрезка слоёв согласованы */
-    --hero-radius: 20px;
-    position: relative;
-    border-radius: var(--hero-radius);
-    overflow: hidden;
-    isolation: isolate;
-    color: var(--ink);
-    background-color: var(--surface);
-    background-image: var(--hero-scrim), var(--panel-img);
-    background-size: auto, cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    backdrop-filter: blur(6px);
-    box-shadow: var(--card-shadow);
-    transition: background-color 0.35s ease, color 0.35s ease;
-  }
-  /* верхний световой блик и лёгкое затемнение нижней кромки */
-  .hero-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 16%),
-      linear-gradient(0deg, rgb(0 0 0 / 0.07), transparent 12%);
-  }
-  /* тонкая двойная «металлическая» рамка: внешняя золотая + внутренний светлый волосок */
-  .hero-panel::after {
-    content: "";
-    position: absolute;
-    inset: 7px;
-    z-index: 0;
-    pointer-events: none;
-    border-radius: calc(var(--hero-radius) - 7px);
-    border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.16),
-      0 0 0 1px color-mix(in srgb, var(--gold) 20%, transparent);
-  }
-  :root.dark .hero-panel::after {
-    border-color: color-mix(in srgb, var(--gold) 42%, transparent);
-  }
-  .hero-ornament {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    color: var(--orn-gold);
-    border-radius: inherit;
-  }
-  /* bw-паттерн как CSS-маска: чёрные линии -> альфа, тон = цвет орнамента.
-     Прозрачность снижена — текстура не должна спорить с текстом */
-  .hero-ornament::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background-color: currentColor;
-    opacity: 0.06;
-    -webkit-mask: var(--bw-img) center / 240px auto repeat;
-    mask: var(--bw-img) center / 240px auto repeat;
-  }
-  /* четыре угловых завитка: одно изображение + зеркальные отражения (scaleX/scaleY) */
-  .hero-corner {
-    position: absolute;
-    width: clamp(64px, 11vw, 116px);
-    aspect-ratio: 1;
-    pointer-events: none;
-    background: var(--corner-img) center / contain no-repeat;
-    opacity: 0.92;
-  }
-  /* в тёмной теме панель v2 уже имеет свои цветочные углы и приглушена скримом —
-     завитки делаем полупрозрачными, чтобы не спорили с панелью по яркости */
-  :root.dark .hero-corner {
-    opacity: 0.5;
-  }
-  .hero-corner-tl {
-    top: 4px;
-    left: 4px;
-  }
-  .hero-corner-tr {
-    top: 4px;
-    right: 4px;
-    transform: scaleX(-1);
-  }
-  .hero-corner-bl {
-    bottom: 4px;
-    left: 4px;
-    transform: scaleY(-1);
-  }
-  .hero-corner-br {
-    bottom: 4px;
-    right: 4px;
-    transform: scale(-1);
-  }
-  /* футер: насыщенная тайл-панель с центральным скримом под мелкий текст */
-  .site-footer {
-    position: relative;
-    isolation: isolate;
-    border-radius: var(--radius-lg);
-    background-image:
-      radial-gradient(120% 130% at 50% 45%, color-mix(in srgb, var(--bg) 86%, transparent) 32%, color-mix(in srgb, var(--bg) 58%, transparent) 78%),
-      var(--tile-img);
-    background-size: auto, var(--tile-size);
-    background-position: center;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), var(--card-shadow);
-  }
+
   .site-footer a {
     color: var(--emerald-text);
-  }  /* аудиоплеер: чистая материальная поверхность без тайла и угловых орнаментов —
-     плотный фон тем, тонкая золотая hairline-рамка, блик сверху, мягкая тень, blur */
-  .player-panel {
-    position: relative;
-    isolation: isolate;
-    background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 55%),
-      var(--glass);
-    border: 1px solid color-mix(in srgb, var(--orn-gold) 55%, transparent);
-    backdrop-filter: blur(12px);
-    box-shadow: var(--card-shadow), inset 0 1px 0 rgb(255 255 255 / 0.12);
-  }
-  /* едва заметный водяной знак по центру, не под кнопками (opacity 0.04) */
-  .player-panel::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: var(--panel-img) center / cover no-repeat;
-    opacity: 0.04;
   }
 }
- 
- /* Слои отображения: переключаются атрибутами <html> */
- .tj-m6 { color: var(--tj-m6); }
- .tj-m45 { color: var(--tj-m45); }
- .tj-m246 { color: var(--tj-m246); }
- .tj-m2 { color: var(--tj-m2); }
- .tj-gh { color: var(--tj-gh); }
- .tj-sl { color: var(--tj-sl); }
- .tj-qq { color: var(--tj-qq); }
- .tj-tf { color: var(--tj-tf); }
- /* правило относится только к огласовке: буква остаётся чёрной, цвет — в подчёркивании */
- .tjm {
-   text-decoration: underline;
-   text-decoration-thickness: 0.09em;
-   text-underline-offset: 0.55em;
-   text-decoration-skip-ink: none;
- }
- .tjm-m6 { text-decoration-color: var(--tj-m6); }
- .tjm-m45 { text-decoration-color: var(--tj-m45); }
- .tjm-m246 { text-decoration-color: var(--tj-m246); }
- .tjm-m2 { text-decoration-color: var(--tj-m2); }
- .tjm-gh { text-decoration-color: var(--tj-gh); }
- .tjm-sl { text-decoration-color: var(--tj-sl); }
- .tjm-qq { text-decoration-color: var(--tj-qq); }
- .tjm-tf { text-decoration-color: var(--tj-tf); }
- html[data-ltajweed="0"] .tj { color: inherit; }
- html[data-ltajweed="0"] .tjm { text-decoration: none; }
- html[data-ltajweed="0"] .layer-tajweed,
- html[data-ltranslit="0"] .layer-translit,
- html[data-ltranslation="0"] .layer-translation,
- html[data-ltafsir="0"] .layer-tafsir,
- html[data-laudio="0"] .layer-audio { display: none; }
- .translit-cyr { display: none; }
- html[data-translit="cyr"] .translit-cyr { display: block; }
- html[data-translit="cyr"] .translit-lat { display: none; }
- 
- .fade-in { animation: fade-in 0.35s ease both; }
- @keyframes fade-in {
-   from { opacity: 0; transform: translateY(4px); }
-   to { opacity: 1; transform: none; }
- }
- @media (prefers-reduced-motion: reduce) {
-   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
- }
+
+/* место под открытый плеер, чтобы он не перекрывал конец страницы */
+body:has([data-player]) .site-footer {
+  padding-bottom: 15rem;
+}
+@media (min-width: 768px) {
+  body:has([data-player]) .site-footer {
+    padding-bottom: 9rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --radius-card: 19px;
+    --radius-inner: 14px;
+  }
+  .card {
+    padding: 1.1rem 0.95rem;
+  }
+  .brand {
+    font-size: 1.4rem;
+  }
+  .arabic {
+    font-size: calc(var(--arabic-size) * 0.88);
+  }
+  .segment {
+    width: 100%;
+  }
+  .segment > * {
+    flex: 1 1 8rem;
+    padding-inline: 0.5rem;
+    white-space: nowrap;
+  }
+}
+
+/* Слои отображения: переключаются атрибутами <html> */
+.tj-m6 { color: var(--tj-m6); }
+.tj-m45 { color: var(--tj-m45); }
+.tj-m246 { color: var(--tj-m246); }
+.tj-m2 { color: var(--tj-m2); }
+.tj-gh { color: var(--tj-gh); }
+.tj-sl { color: var(--tj-sl); }
+.tj-qq { color: var(--tj-qq); }
+.tj-tf { color: var(--tj-tf); }
+/* правило относится только к огласовке: буква остаётся чёрной, цвет — в подчёркивании */
+.tjm {
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.55em;
+  text-decoration-skip-ink: none;
+}
+.tjm-m6 { text-decoration-color: var(--tj-m6); }
+.tjm-m45 { text-decoration-color: var(--tj-m45); }
+.tjm-m246 { text-decoration-color: var(--tj-m246); }
+.tjm-m2 { text-decoration-color: var(--tj-m2); }
+.tjm-gh { text-decoration-color: var(--tj-gh); }
+.tjm-sl { text-decoration-color: var(--tj-sl); }
+.tjm-qq { text-decoration-color: var(--tj-qq); }
+.tjm-tf { text-decoration-color: var(--tj-tf); }
+html[data-ltajweed="0"] .tj { color: inherit; }
+html[data-ltajweed="0"] .tjm { text-decoration: none; }
+html[data-ltajweed="0"] .layer-tajweed,
+html[data-ltranslit="0"] .layer-translit,
+html[data-ltranslation="0"] .layer-translation,
+html[data-ltafsir="0"] .layer-tafsir,
+html[data-laudio="0"] .layer-audio { display: none; }
+.translit-cyr { display: none; }
+html[data-translit="cyr"] .translit-cyr { display: block; }
+html[data-translit="cyr"] .translit-lat { display: none; }
+
+.fade-in { animation: fade-in 0.35s ease both; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

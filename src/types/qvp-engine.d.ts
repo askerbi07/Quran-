@@ -17,6 +17,50 @@ declare module "@quran.ws/engine" {
     id: string;
     rgba: number;
   }
+  export interface ReflowSpec {
+    /** размер чернил кратен fit-to-width; ≤ 1 — печатная страница */
+    zoom?: number;
+    fill?: "ragged" | "justified" | "centred" | "centered";
+    breaks?: "greedy" | "even" | "fitted" | "printed";
+    gaps?: "printed";
+    wordGap?: number;
+    maxStretch?: number;
+    relax?: number;
+  }
+  export interface LayoutSpec {
+    viewportW: number;
+    viewportH: number;
+    padTop?: number;
+    padBottom?: number;
+    padLeft?: number;
+    padRight?: number;
+    lineSpacing?: number;
+    fillHeight?: boolean;
+    gridLines?: number;
+    cropLeft?: number;
+    cropRight?: number;
+    maxAspectSlack?: number;
+    bannerZoom?: number;
+    surahFrames?: boolean;
+    reflow?: ReflowSpec;
+  }
+  export interface LayoutResult {
+    scale: number;
+    offsetX: number;
+    offsetY: number;
+    contentW: number;
+    contentH: number;
+    lineSpacing: number;
+    lineDy: Float32Array;
+    slots: Array<[number, number]>;
+    /** преобразование вида: хост рисует в fitX + fitScale·viewX; у reflow fitScale = 1 */
+    fitScale: number;
+    fitX: number;
+    fitY: number;
+    reflowed: boolean;
+    rows: number;
+    omitted: Set<number> | null;
+  }
   export class QvpTajweed {
     classes: TajweedClass[];
     free(): void;
@@ -25,7 +69,9 @@ declare module "@quran.ws/engine" {
     width: number;
     height: number;
     attachLetters(bytes: Uint8Array): boolean;
-    layout(spec: { viewportW: number; viewportH: number }): { fitScale: number; fitX: number; fitY: number };
+    layout(spec: LayoutSpec): LayoutResult;
+    /** наибольший zoom reflow, при котором все слова страницы помещаются в строку */
+    reflowMaxZoom(spec: LayoutSpec): number;
     setDefaultColor(color: string): void;
     styleTajweed(t: QvpTajweed, opts?: { classIndex?: number; color?: string }): number;
     removeStyle(handle: number): void;

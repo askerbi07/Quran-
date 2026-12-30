@@ -38,7 +38,7 @@ export default function TajweedTooltip() {
   return (
     <div
       role="tooltip"
-      className="glass pointer-events-none fixed z-50 w-64 -translate-x-1/2 -translate-y-full rounded-xl p-3 text-center text-sm shadow-xl"
+      className="popover pointer-events-none fixed z-50 w-64 -translate-x-1/2 -translate-y-full p-3 text-center text-sm"
       style={{ left, top: Math.max(tip.y - 8, 96) }}
     >
       <p className="flex items-center justify-center gap-2 font-semibold">

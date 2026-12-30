@@ -32,7 +32,7 @@ export interface SettingsState {
 export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
-      theme: "dark",
+      theme: "light",
       layers: { tajweed: true, translit: true, translation: true, tafsir: true, audio: true },
       translit: "lat",
       palette: "spec",
@@ -51,6 +51,12 @@ export const useSettings = create<SettingsState>()(
       toggleRule: (g) =>
         set((s) => ({ hiddenRules: s.hiddenRules.includes(g) ? s.hiddenRules.filter((x) => x !== g) : [...s.hiddenRules, g] })),
     }),
-    { name: "quran-settings", version: 1, skipHydration: true },
+    {
+      name: "quran-settings",
+      version: 2,
+      skipHydration: true,
+      // v2: светлая тема стала основной; остальные настройки и закладки сохраняются
+      migrate: (state, version) => (version < 2 ? { ...(state as SettingsState), theme: "light" } : (state as SettingsState)),
+    },
   ),
 );

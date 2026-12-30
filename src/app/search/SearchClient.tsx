@@ -77,7 +77,7 @@ function highlight(text: string, q: string) {
     <>
       {start > 0 && "…"}
       {text.slice(start, i)}
-      <mark className="rounded bg-gold/40 text-inherit">{text.slice(i, i + q.length)}</mark>
+      <mark className="rounded bg-gold/30 text-inherit">{text.slice(i, i + q.length)}</mark>
       {text.slice(i + q.length, i + q.length + 140)}
       {text.length > i + q.length + 140 && "…"}
     </>
@@ -160,9 +160,9 @@ export default function SearchClient() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-extrabold">Поиск по Корану</h1>
+      <h1 className="page-title">Поиск по Корану</h1>
       <SearchBar initial={qRaw} />
-      <nav className="flex flex-wrap gap-2" aria-label="Область поиска">
+      <nav className="segment" aria-label="Область поиска">
         {SCOPES.map(([s, label]) => (
           <Link key={s} href={url(s)} className={s === scope ? "btn" : "btn-outline"} aria-current={s === scope ? "true" : undefined}>
             {label}
@@ -184,7 +184,7 @@ export default function SearchClient() {
       <ol className="space-y-3">
         {(hits ?? []).map((it) => (
           <li key={it.key}>
-            <Link href={`/${it.key}`} className="card block space-y-2 hover:border-gold">
+            <Link href={`/${it.key}`} className="card block space-y-3">
               <span className="flex justify-between text-sm">
                 <strong className="text-emerald-text">
                   {surahNames[it.surah - 1]?.ru}, {it.key}
